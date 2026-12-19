@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ski de randonnée autour de Zermatt">
 <meta property="og:description" content="Conditions du jour, itinéraires et carnet de sorties.">
-<meta property="og:image" content="__SITE_URL__img/conditions.jpg">
+<meta property="og:image" content="__SITE_URL__conditions.jpg">
 <meta property="og:url" content="__SITE_URL__">
 <title>Ski de randonnée autour de Zermatt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -267,7 +267,7 @@ function renderAll(){
   const hero=$('hero');
   hero.replaceChildren(S.view==='conditions'?heroConditions():S.view==='itineraires'?heroSimple('Zermatt · Monte Rosa','Itinéraires','Sept courses classiques autour de Zermatt. Touche l’étoile pour garder tes favoris sur cet appareil.'):heroSimple('Zermatt · tes sorties','Carnet de sorties','Dénivelé et temps passé dehors, course après course.'));
   renderMain();
-  const P={conditions:['img/conditions.jpg','center 30%'],itineraires:['img/itineraires.jpg','center 22%'],carnet:['img/carnet.jpg','center 30%']}[S.view];
+  const P={conditions:['conditions.jpg','center 30%'],itineraires:['itineraires.jpg','center 22%'],carnet:['carnet.jpg','center 30%']}[S.view];
   const ph=$('photo');ph.style.backgroundImage='url('+P[0]+')';ph.style.backgroundPosition=P[1];
   document.title='Ski de randonnée autour de Zermatt';
 }
@@ -288,8 +288,8 @@ function toggleFav(id){
 async function loadJSON(p){try{const r=await fetch(p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}}
 (async()=>{
   S.dbState='ok';
-  S.cond=await loadJSON('data/conditions.json');S.condLoaded=true;
-  const o=await loadJSON('data/outings.json');S.outings=Array.isArray(o)?o:[];S.outLoaded=true;
+  S.cond=await loadJSON('conditions.json');S.condLoaded=true;
+  const o=await loadJSON('outings.json');S.outings=Array.isArray(o)?o:[];S.outLoaded=true;
   renderAll();
 })();
 </script>

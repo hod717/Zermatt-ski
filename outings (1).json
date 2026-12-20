@@ -1,0 +1,45 @@
+[
+  {
+    "id": "2026-11-24-montee-zermatt",
+    "date": "2026-11-24",
+    "title": {
+      "fr": "Montée depuis Zermatt",
+      "de": "Aufstieg ab Zermatt",
+      "en": "Climb from Zermatt"
+    },
+    "gain": 1525,
+    "minutes": 250,
+    "distanceKm": 9.8,
+    "maxAlt": 3097,
+    "notes": {
+      "fr": "Départ du village à 1’629 m, point haut à 3’097 m. Seule la montée est enregistrée.",
+      "de": "Start im Dorf auf 1’629 m, höchster Punkt 3’097 m. Nur der Aufstieg ist aufgezeichnet.",
+      "en": "Start from the village at 1,629 m, high point at 3,097 m. Only the ascent was recorded."
+    }
+  },
+  {
+    "id": "2026-12-20-ski-rando-zermatt",
+    "date": "2026-12-20",
+    "title": {
+      "fr": "Sortie en ski de randonnée depuis Zermatt",
+      "de": "Skitour ab Zermatt",
+      "en": "Ski touring outing from Zermatt"
+    },
+    "gain": 712,
+    "minutes": 177,
+    "distanceKm": 15.5,
+    "maxAlt": 2220,
+    "notes": {
+      "fr": "Boucle de 15,5 km, départ et arrivée vers 1’650 m, point haut à 2’220 m. Descente de 709 m enregistrée.",
+      "de": "Rundtour von 15,5 km, Start und Ziel auf rund 1’650 m, höchster Punkt 2’220 m. 709 m Abfahrt aufgezeichnet.",
+      "en": "15.5 km loop, start and finish at about 1,650 m, high point at 2,220 m. 709 m of descent recorded."
+    },
+    "photos": [
+      "2026-12-20-1.jpg",
+      "2026-12-20-2.jpg",
+      "2026-12-20-3.jpg",
+      "2026-12-20-4.jpg",
+      "2026-12-20-5.jpg"
+    ]
+  }
+]

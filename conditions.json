@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T16:54:46+01:00",
-  "validTo": "2026-12-21T17:00:00+01:00",
-  "nextBulletin": "2026-12-21T17:00:00+01:00",
+  "updatedAt": "2026-12-21T23:59:31+01:00",
+  "validTo": "2026-12-22T17:00:00+01:00",
+  "nextBulletin": "2026-12-22T08:00:00+01:00",
   "regions": [
     {
       "name": "Zermatt",
-      "level": 3,
-      "sub": "-",
+      "level": 2,
+      "sub": "+",
       "problems": [
         {
           "type": "persistent_weak_layers",
@@ -21,9 +21,9 @@
             "lower": 2200
           },
           "comment": {
-            "fr": "Des accumulations récentes et déjà plus anciennes de neige soufflée sont fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Les randonnées et descentes hors-piste demandent une expérience dans l'évaluation du danger d'avalanche.",
-            "de": "Frische und schon etwas ältere Triebschneeansammlungen sind störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr.",
-            "en": "Fresh and somewhat older wind slabs are prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger."
+            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix très prudent des itinéraires est nécessaire.",
+            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine defensive Routenwahl ist nötig.",
+            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Defensive route selection is required."
           }
         },
         {
@@ -39,31 +39,31 @@
             "lower": 2200
           },
           "comment": {
-            "fr": "Des accumulations récentes et déjà plus anciennes de neige soufflée sont fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Les randonnées et descentes hors-piste demandent une expérience dans l'évaluation du danger d'avalanche.",
-            "de": "Frische und schon etwas ältere Triebschneeansammlungen sind störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr.",
-            "en": "Fresh and somewhat older wind slabs are prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger."
+            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix très prudent des itinéraires est nécessaire.",
+            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine defensive Routenwahl ist nötig.",
+            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Defensive route selection is required."
           }
         }
       ],
-      "validFrom": "2026-12-21T08:00:00+01:00"
+      "validFrom": "2026-12-21T17:00:00+01:00"
     }
   ],
   "weather": [
     {
       "place": "Village",
       "alt": 1620,
-      "temp": -5,
+      "temp": -14,
       "code": "fog",
-      "windKmh": 6,
-      "windDir": "NW"
+      "windKmh": 5,
+      "windDir": "N"
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -17,
+      "temp": -27,
       "code": "fog",
-      "windKmh": 6,
-      "windDir": "NW"
+      "windKmh": 5,
+      "windDir": "N"
     }
   ],
   "precip": {

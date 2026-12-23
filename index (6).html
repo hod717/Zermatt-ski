@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14212e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ski Zermatt">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Conditions du jour (danger d'avalanche SLF, météo), itinéraires classiques et carnet de sorties de ski de randonnée autour de Zermatt.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ski de randonnée autour de Zermatt · Skitouren · Ski touring">
+<meta property="og:description" content="Conditions du jour, itinéraires et carnet · Tagesbedingungen, Touren und Tagebuch · Today’s conditions, routes and logbook">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://hod717.github.io/Zermatt-ski/conditions.jpg">
+<meta property="og:url" content="https://hod717.github.io/Zermatt-ski/">
+<title>Ski de randonnée autour de Zermatt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark mountain band with pill tabs on top, light content column below (max 760px). */
+:root{
+  --deep:#14212e; --deep-2:#1d2f41;
+  --accent:#dd6a30; --accent-ink:#fff;
+  --bg:#eef1f4; --card:#ffffff; --fg:#14212e; --muted:#5b6b78; --line:#dde3e8; --chip:#e4e9ee;
+  --d1:#5fae7c; --d2:#e8c93f; --d3:#e08236; --d4:#d64541; --d5:#8f1d1d; --dim:.2;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --gut-r:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e161e; --card:#16222d; --fg:#e8eef3; --muted:#93a4b1; --line:#243442; --chip:#223140; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e161e; --card:#16222d; --fg:#e8eef3; --muted:#93a4b1; --line:#243442; --chip:#223140; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;padding-left:0;padding-right:0}
+.wrap{padding-left:var(--gut);padding-right:var(--gut-r);max-width:808px;margin:0 auto;width:100%}
+.band{background:var(--deep);position:relative;overflow:hidden;color:#fff}
+.band svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.band .photo{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.band .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,24,34,.25) 0%,rgba(14,24,34,.35) 45%,rgba(14,24,34,.88) 100%)}
+.band .in{position:relative}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-block:14px}
+nav.tabs a{color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);padding:9px 16px;border-radius:999px;font-weight:600;font-size:15px}
+nav.tabs a:hover{background:rgba(255,255,255,.18)}
+nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding-block:44px 28px}
+.hero.compact{padding-block:30px 26px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.hero h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:6px 0 0;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.hero .sub{margin:10px 0 0;color:rgba(255,255,255,.78);max-width:52ch}
+.danger-row{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center;margin-top:30px}
+.big{display:flex;align-items:flex-end;gap:14px}
+.big .n{font-size:clamp(76px,16vw,112px);line-height:.85;font-weight:700;color:var(--accent);letter-spacing:-.04em}
+.big .l{padding-bottom:6px}.big .l b{display:block;font-size:20px}.big .l span{color:rgba(255,255,255,.7);font-size:14px}
+.wx{font-family:var(--mono);font-size:15px;display:grid;gap:8px;min-width:0}
+.wx div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wx i{font-style:normal;color:rgba(255,255,255,.6)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px;max-width:640px}
+.scale span{height:7px;border-radius:99px;opacity:var(--dim)}
+.scale span.on{opacity:1}
+.scale .s1{background:var(--d1)}.scale .s2{background:var(--d2)}.scale .s3{background:var(--d3)}.scale .s4{background:var(--d4)}.scale .s5{background:var(--d5)}
+.band .scale span{opacity:.28}.band .scale span.on{opacity:1}
+.valid{margin:12px 0 0;font-size:14px;color:rgba(255,255,255,.78)}
+.stamp{margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.7);font-family:var(--mono)}
+
+main{padding-block:36px 24px}
+h2{font-size:26px;letter-spacing:-.01em;margin:0 0 16px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.card + .card{margin-top:16px}
+.card-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.card h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.badge{background:var(--d3);color:#fff;font-weight:700;font-size:26px;padding:8px 16px;border-radius:12px;line-height:1.1}
+.card .scale{margin-top:14px}
+.card .scale span{opacity:var(--dim)}.card .scale span.on{opacity:1}
+.card hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.prob h4{margin:0;font-size:18px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prob h4 code{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400}
+.prob + .prob{margin-top:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips span{font-family:var(--mono);font-size:13px;background:var(--chip);padding:3px 9px;border-radius:7px}
+.prob p{margin:6px 0 0;max-width:68ch}
+.wxrow{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.wxrow:first-of-type{border-top:0;padding-top:0}
+.wxrow b{font-weight:600}.wxrow .v{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.route{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.route .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.route h3{margin:0;font-size:18px;line-height:1.25}
+.route .alt{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.route .tag{align-self:flex-start;font-size:12px;font-weight:600;background:var(--chip);padding:3px 9px;border-radius:7px;margin-top:4px}
+.star{font:inherit;font-size:22px;line-height:1;background:none;border:0;cursor:pointer;color:var(--muted);padding:2px 4px}
+.star[aria-pressed="true"]{color:var(--accent)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:28px;color:var(--muted);text-align:center}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.stat b{display:block;font-size:clamp(20px,5vw,28px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.outing{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:6px;min-width:0}
+.outing + .outing{margin-top:12px}
+.outing .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.outing h3{margin:0;font-size:18px}
+.outing .date{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.outing .nums{display:flex;gap:6px 18px;flex-wrap:wrap;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+.outing p{margin:2px 0 0;color:var(--muted);max-width:68ch}
+.linkbtn{font:inherit;font-size:14px;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+.linkbtn.arm{color:var(--d4);font-weight:600}
+form.add{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px;margin-bottom:24px}
+form.add .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted);min-width:0}
+input,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+textarea{min-height:76px;resize:vertical}
+.primary{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:11px 22px;cursor:pointer;justify-self:start}
+.primary[disabled]{opacity:.5;cursor:default}
+.msg{font-size:14px;color:var(--d4)}
+.photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;margin-top:6px}
+.photos a{flex:none;scroll-snap-align:start;display:block}
+.photos img{height:190px;width:auto;max-width:none;border-radius:12px;display:block}
+.lang{margin-left:auto;display:flex;gap:4px;align-items:center}
+.lang button{font:inherit;font-size:13px;font-weight:600;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--deep);border-color:#fff}
+.map{height:320px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--chip)}
+.trackwrap .map{height:260px}
+.mapbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.chipbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.quick span{font-family:var(--mono);font-size:13px;background:var(--chip);padding:3px 9px;border-radius:7px}
+details.rdetail,details.omap{margin-top:8px}
+details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0}
+.facts dt{color:var(--muted);font-size:14px}.facts dd{margin:0;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;min-width:0}
+.nh{margin:12px 0 4px;font-weight:600}
+.notes{margin:0;padding-left:20px}.notes li{margin:4px 0}
+.profile{width:100%;height:auto;margin-top:8px;display:block}
+.profile text{font:11px var(--mono);fill:var(--muted)}
+.leaflet-container{font:inherit}
+.leg{margin:12px 0}.leg b{display:block}.leg p{margin:2px 0 0;font-size:15px;overflow-wrap:anywhere}
+.facts dd,.notes li{overflow-wrap:anywhere}
+footer{padding-block:8px 40px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:no-preference){.route,.outing,.card{transition:border-color .15s}.route:hover{border-color:var(--accent)}}
+</style>
+
+</head>
+<body>
+<div class="band">
+  <svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2b3c"/><stop offset="1" stop-color="#3b5169"/></linearGradient>
+      <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9eef3"/><stop offset=".55" stop-color="#9fb2c3"/><stop offset="1" stop-color="#5b7388"/></linearGradient>
+      <linearGradient id="shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52687c"/><stop offset="1" stop-color="#1f3142"/></linearGradient>
+    </defs>
+    <rect width="1200" height="520" fill="url(#sky)"/>
+    <polygon points="0,520 0,330 120,250 230,300 330,220 450,310 560,260 640,520" fill="#25384a"/>
+    <polygon points="560,520 700,300 790,350 900,240 1010,330 1110,270 1200,320 1200,520" fill="#2b4054"/>
+    <polygon points="760,70 835,170 905,330 1010,520 470,520 560,360 650,235 735,110" fill="url(#shd)"/>
+    <polygon points="760,70 735,110 650,235 560,360 470,520 640,520 700,380 740,250 770,150" fill="url(#lit)"/>
+    <polygon points="760,70 835,170 905,330 1010,520 880,520 830,350 790,210" fill="#33495d" opacity=".75"/>
+    <polygon points="0,520 0,430 160,390 300,430 450,400 620,450 780,410 960,450 1100,420 1200,445 1200,520" fill="#16222e"/>
+  </svg>
+  <div class="photo" id="photo" aria-hidden="true"></div>
+  <div class="shade"></div>
+  <div class="in wrap">
+    <nav class="tabs" aria-label="Sections" id="tabs"></nav>
+    <div id="hero"></div>
+  </div>
+</div>
+<div class="wrap">
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const LANGS=['fr','de','en'];
+const LOCALES={fr:'fr-CH',de:'de-CH',en:'en-GB'};
+const TZ='Europe/Zurich';
+const I18N={
+fr:{
+ title:'Ski de randonnée autour de Zermatt',sections:'Sections',langLabel:'Langue',
+ tab_conditions:'Conditions',tab_itineraires:'Itinéraires',tab_carnet:'Carnet',
+ at:'à',
+ heroCond:'Conditions du jour',noReport:'Aucun relevé disponible pour le moment. Consulte le bulletin SLF.',loadingCond:'Chargement des conditions…',
+ avDanger:'Danger avalanche',outOf5:'sur 5 · SLF',wind:'vent',precip:'Précip.',
+ precipLine:(a,b)=>"aujourd'hui "+a+' mm · demain '+b+' mm',
+ valid:(a,b)=>'Bulletin valable jusqu’au '+a+' · prochain bulletin '+b,
+ updated:a=>'Mis à jour le '+a,stale:' · relevé ancien, consulte le bulletin SLF',
+ condEmpty:'Les conditions apparaîtront ici dès qu’un relevé est disponible.',
+ region:'Région ',validRange:(a,b)=>'Valable du '+a+' au '+b,
+ dangerLine:(l,tr)=>'Danger '+l.toLowerCase()+(tr?' · tendance '+tr:''),
+ noProblems:'Niveau de danger relevé, détail des problèmes non repris dans ce relevé.',
+ snowWx:'Neige et météo',temps:'Températures',
+ above:a=>'au-dessus de '+a+' m',below:a=>'en dessous de '+a+' m',between:(a,b)=>'entre '+a+' et '+b+' m',
+ eyebrowRoutes:'Zermatt · Monte Rosa',routes:'Itinéraires',
+ routesSub:'Courses classiques autour de Zermatt, et un projet. Touche l’étoile pour garder tes favoris sur cet appareil.',
+ fAll:'Tous',fFav:'Favoris',fMulti:'Plusieurs jours',multiTag:'Plusieurs jours',
+ favRemove:'Retirer des favoris : ',favAdd:'Ajouter aux favoris : ',
+ noFav:'Aucun favori. Touche l’étoile d’un itinéraire pour le garder ici.',noRoute:'Aucun itinéraire.',
+ routesNote:'Dénivelés, difficultés et points de vigilance sont à compléter pour chaque itinéraire.',
+ eyebrowLog:'Zermatt · tes sorties',log:'Carnet de sorties',logSub:'Dénivelé et temps passé dehors, course après course.',
+ statGain:'dénivelé positif total',statTime:'temps dehors',outing:'sortie',outings:'sorties',
+ logLoading:'Chargement du carnet…',logEmpty:'Le carnet est vide pour le moment.',highPoint:'point haut ',
+ photoOpen:'Ouvrir la photo ',photoAlt:i=>'Photo '+i+' de la sortie',
+d_details:'Détails',d_start:'Départ',d_gain:'Montée',d_down:'Descente',d_dist:'Distance',d_time:'Durée',d_grade:'Cotation',d_season:'Saison',d_day:n=>'Jour '+n,d_notes:'À savoir',d_src:'Source',d_openmap:'Ouvrir sur la carte swisstopo',d_approx:'Position approximative sur la carte',d_unit_h:'h',
+ disclaimer:'Données indicatives tirées de sources publiques (CAS/SAC, Zermatt Tourisme, Bergwelten, offres guidées). Vérifie toujours les conditions, la météo et le bulletin SLF avant de partir.',
+ mapTitle:'Carte des itinéraires',mapSlope:'Pentes > 30°',mapErr:'Carte indisponible pour le moment.',trackMap:'Carte et profil de la sortie',profile:'Profil altimétrique',
+ foot:'Sources : bulletin d’avalanche du SLF et MET Norway. Pour sortir, consulte le bulletin SLF en vigueur : ce relevé est un instantané daté.'},
+de:{
+ title:'Skitouren rund um Zermatt',sections:'Bereiche',langLabel:'Sprache',
+ tab_conditions:'Bedingungen',tab_itineraires:'Touren',tab_carnet:'Tagebuch',
+ at:'um',
+ heroCond:'Heutige Bedingungen',noReport:'Im Moment ist keine Messung verfügbar. Bitte den SLF-Lawinenbericht konsultieren.',loadingCond:'Bedingungen werden geladen …',
+ avDanger:'Lawinengefahr',outOf5:'von 5 · SLF',wind:'Wind',precip:'Niederschl.',
+ precipLine:(a,b)=>'heute '+a+' mm · morgen '+b+' mm',
+ valid:(a,b)=>'Bericht gültig bis '+a+' · nächster Bericht '+b,
+ updated:a=>'Aktualisiert am '+a,stale:' · veraltete Messung, SLF-Bericht konsultieren',
+ condEmpty:'Die Bedingungen erscheinen hier, sobald eine Messung vorliegt.',
+ region:'Region ',validRange:(a,b)=>'Gültig von '+a+' bis '+b,
+ dangerLine:(l,tr)=>'Gefahrenstufe: '+l+(tr?' · Tendenz: '+tr:''),
+ noProblems:'Gefahrenstufe erfasst; die Lawinenprobleme sind in dieser Messung nicht enthalten.',
+ snowWx:'Schnee und Wetter',temps:'Temperaturen',
+ above:a=>'oberhalb von '+a+' m',below:a=>'unterhalb von '+a+' m',between:(a,b)=>'zwischen '+a+' und '+b+' m',
+ eyebrowRoutes:'Zermatt · Monte Rosa',routes:'Touren',
+ routesSub:'Klassische Touren rund um Zermatt und ein Projekt. Tippe auf den Stern, um deine Favoriten auf diesem Gerät zu behalten.',
+ fAll:'Alle',fFav:'Favoriten',fMulti:'Mehrtägig',multiTag:'Mehrtägig',
+ favRemove:'Aus Favoriten entfernen: ',favAdd:'Zu Favoriten hinzufügen: ',
+ noFav:'Keine Favoriten. Tippe auf den Stern einer Tour, um sie hier zu speichern.',noRoute:'Keine Touren.',
+ routesNote:'Höhenmeter, Schwierigkeiten und Gefahrenstellen sind für jede Tour noch zu ergänzen.',
+ eyebrowLog:'Zermatt · deine Touren',log:'Tourentagebuch',logSub:'Höhenmeter und Zeit draussen, Tour für Tour.',
+ statGain:'Höhenmeter aufwärts gesamt',statTime:'Zeit draussen',outing:'Tour',outings:'Touren',
+ logLoading:'Tagebuch wird geladen …',logEmpty:'Das Tagebuch ist noch leer.',highPoint:'höchster Punkt ',
+ photoOpen:'Foto öffnen ',photoAlt:i=>'Foto '+i+' der Tour',
+d_details:'Details',d_start:'Start',d_gain:'Aufstieg',d_down:'Abfahrt',d_dist:'Distanz',d_time:'Dauer',d_grade:'Schwierigkeit',d_season:'Saison',d_day:n=>'Tag '+n,d_notes:'Gut zu wissen',d_src:'Quelle',d_openmap:'Auf der swisstopo-Karte öffnen',d_approx:'Ungefähre Position auf der Karte',d_unit_h:'Std.',
+ disclaimer:'Richtwerte aus öffentlichen Quellen (SAC, Zermatt Tourismus, Bergwelten, geführte Angebote). Bedingungen, Wetter und SLF-Bericht vor jeder Tour selbst prüfen.',
+ mapTitle:'Tourenkarte',mapSlope:'Hänge > 30°',mapErr:'Karte im Moment nicht verfügbar.',trackMap:'Karte und Höhenprofil der Tour',profile:'Höhenprofil',
+ foot:'Quellen: Lawinenbulletin des SLF und MET Norway. Vor einer Tour den aktuellen SLF-Bericht konsultieren: diese Messung ist eine datierte Momentaufnahme.'},
+en:{
+ title:'Ski touring around Zermatt',sections:'Sections',langLabel:'Language',
+ tab_conditions:'Conditions',tab_itineraires:'Routes',tab_carnet:'Logbook',
+ at:'at',
+ heroCond:'Today’s conditions',noReport:'No report available right now. Check the SLF bulletin.',loadingCond:'Loading conditions…',
+ avDanger:'Avalanche danger',outOf5:'out of 5 · SLF',wind:'wind',precip:'Precip.',
+ precipLine:(a,b)=>'today '+a+' mm · tomorrow '+b+' mm',
+ valid:(a,b)=>'Bulletin valid until '+a+' · next bulletin '+b,
+ updated:a=>'Updated '+a,stale:' · outdated reading, check the SLF bulletin',
+ condEmpty:'Conditions will appear here as soon as a report is available.',
+ region:'Region ',validRange:(a,b)=>'Valid from '+a+' to '+b,
+ dangerLine:(l,tr)=>'Danger: '+l.toLowerCase()+(tr?' · trend: '+tr:''),
+ noProblems:'Danger level recorded; avalanche problem details are not included in this report.',
+ snowWx:'Snow and weather',temps:'Temperatures',
+ above:a=>'above '+a+' m',below:a=>'below '+a+' m',between:(a,b)=>'between '+a+' and '+b+' m',
+ eyebrowRoutes:'Zermatt · Monte Rosa',routes:'Routes',
+ routesSub:'Classic routes around Zermatt, plus a project. Tap the star to keep your favourites on this device.',
+ fAll:'All',fFav:'Favourites',fMulti:'Multi-day',multiTag:'Multi-day',
+ favRemove:'Remove from favourites: ',favAdd:'Add to favourites: ',
+ noFav:'No favourites yet. Tap a route’s star to keep it here.',noRoute:'No routes.',
+ routesNote:'Elevation gain, difficulty and hazards are still to be added for each route.',
+ eyebrowLog:'Zermatt · your outings',log:'Outing logbook',logSub:'Elevation gain and time outside, outing by outing.',
+ statGain:'total elevation gain',statTime:'time outside',outing:'outing',outings:'outings',
+ logLoading:'Loading logbook…',logEmpty:'The logbook is empty for now.',highPoint:'high point ',
+ photoOpen:'Open photo ',photoAlt:i=>'Photo '+i+' of the outing',
+d_details:'Details',d_start:'Start',d_gain:'Ascent',d_down:'Descent',d_dist:'Distance',d_time:'Duration',d_grade:'Grade',d_season:'Season',d_day:n=>'Day '+n,d_notes:'Good to know',d_src:'Source',d_openmap:'Open on the swisstopo map',d_approx:'Approximate position on the map',d_unit_h:'h',
+ disclaimer:'Indicative figures from public sources (SAC, Zermatt Tourism, Bergwelten, guided offers). Always check conditions, weather and the SLF bulletin before heading out.',
+ mapTitle:'Route map',mapSlope:'Slopes > 30°',mapErr:'Map currently unavailable.',trackMap:'Map and profile of the outing',profile:'Elevation profile',
+ foot:'Sources: SLF avalanche bulletin and MET Norway. Before heading out, check the current SLF bulletin: this report is a dated snapshot.'}
+};
+const LABEL={fr:['','Faible','Limité','Marqué','Fort','Très fort'],de:['','Gering','Mässig','Erheblich','Gross','Sehr gross'],en:['','Low','Moderate','Considerable','High','Very high']};
+const TREND={fr:{increasing:'en hausse',steady:'stable',decreasing:'en baisse'},de:{increasing:'steigend',steady:'gleichbleibend',decreasing:'sinkend'},en:{increasing:'rising',steady:'steady',decreasing:'falling'}};
+const PROB={
+ fr:{new_snow:'Neige fraîche',wind_slab:'Neige soufflée',persistent_weak_layers:'Couche fragile dans le manteau neigeux',wet_snow:'Neige humide',gliding_snow:'Avalanches de glissement',cornices:'Corniches',no_distinct_avalanche_problem:'Pas de problème d’avalanche marqué',favourable_situation:'Situation favorable'},
+ de:{new_snow:'Neuschnee',wind_slab:'Triebschnee',persistent_weak_layers:'Schwachschicht im Altschnee',wet_snow:'Nassschnee',gliding_snow:'Gleitschnee',cornices:'Wechten',no_distinct_avalanche_problem:'Kein ausgeprägtes Lawinenproblem',favourable_situation:'Günstige Situation'},
+ en:{new_snow:'New snow',wind_slab:'Wind slab',persistent_weak_layers:'Persistent weak layer in the snowpack',wet_snow:'Wet snow',gliding_snow:'Gliding snow avalanches',cornices:'Cornices',no_distinct_avalanche_problem:'No distinct avalanche problem',favourable_situation:'Favourable situation'}};
+const ASPECT={
+ fr:{N:'N',NE:'NE',E:'E',SE:'SE',S:'S',SW:'SO',W:'O',NW:'NO'},
+ de:{N:'N',NE:'NO',E:'O',SE:'SO',S:'S',SW:'SW',W:'W',NW:'NW'},
+ en:{N:'N',NE:'NE',E:'E',SE:'SE',S:'S',SW:'SW',W:'W',NW:'NW'}};
+const WXT={
+ fr:{clearsky:'dégagé',fair:'peu nuageux',partlycloudy:'nuageux par endroits',cloudy:'nuageux',fog:'brouillard',heavysnow:'forte neige',lightsnow:'faible neige',snow:'neige',sleet:'neige mouillée',heavyrain:'forte pluie',lightrain:'faible pluie',rain:'pluie'},
+ de:{clearsky:'klar',fair:'leicht bewölkt',partlycloudy:'teilweise bewölkt',cloudy:'bewölkt',fog:'Nebel',heavysnow:'starker Schneefall',lightsnow:'leichter Schneefall',snow:'Schneefall',sleet:'Schneeregen',heavyrain:'starker Regen',lightrain:'leichter Regen',rain:'Regen'},
+ en:{clearsky:'clear',fair:'fair',partlycloudy:'partly cloudy',cloudy:'cloudy',fog:'fog',heavysnow:'heavy snow',lightsnow:'light snow',snow:'snow',sleet:'sleet',heavyrain:'heavy rain',lightrain:'light rain',rain:'rain'}};
+const PLACE={Village:{fr:'Village',de:'Dorf',en:'Village'}};
+const KIND={fr:{peak:'Sommet',peaks:'Sommets',col:'Col',hut:'Cabane',plan:'Projet'},de:{peak:'Gipfel',peaks:'Gipfel',col:'Pass',hut:'Hütte',plan:'Projekt'},en:{peak:'Summit',peaks:'Summits',col:'Pass',hut:'Hut',plan:'Project'}};
+const SAC_BR='https://sac-cas.ch/en/huts-and-tours/sac-route-portal/breithorn-zermatt-westgipfel-hauptgipfel-227/ski-touring/from-the-klein-matterhorn-summit-station-2408';
+const ROUTES=[
+ {id:'breithorn',name:'Breithorn',k:'peak',m:[4164],ll:[45.9411,7.7472],
+  start:{place:'Klein Matterhorn',alt:3883},gain:370,down:2500,time:[90,120],grade:'PD',
+  notes:{fr:["Pente sous le sommet et arête souvent glacées.","Le temps peut changer vite sur le plateau : bonne orientation indispensable.","Par bonnes conditions, descente à ski directement depuis le sommet."],
+         de:["Hang unter dem Gipfel und Grat oft vereist.","Auf dem Plateau kann das Wetter schnell umschlagen: gute Orientierung nötig.","Bei guten Verhältnissen direkte Abfahrt vom Gipfel."],
+         en:["The slope below the summit and the ridge are often icy.","Weather can turn quickly on the plateau: good orientation skills needed.","In good conditions you can ski straight down from the summit."]},
+  src:'CAS/SAC',url:SAC_BR},
+ {id:'schwarztor',name:'Schwarztor',k:'col',m:[3731],ll:[45.9345,7.7663],approx:true,
+  start:{place:'Klein Matterhorn',alt:3883},gain:117,down:2340,dist:16.8,time:[240],
+  grade:{fr:'Moyen',de:'Mittel',en:'Moderate'},
+  notes:{fr:["Descente par le Gornergletscher : crevasses et séracs, recherche d’itinéraire exigeante.","Consulter le bulletin SLF avant de partir ; le réchauffement de la journée est à réévaluer en continu.","Zone de protection de la faune : amendes en cas d’entrée.","Un guide de montagne local est recommandé.","Option : monter au Pollux avant la descente."],
+         de:["Abfahrt über den Gornergletscher: Spalten und Seracs, anspruchsvolle Routenfindung.","Vor dem Start den SLF-Bericht prüfen; die Tageserwärmung laufend neu beurteilen.","Wildschutzzone: Bussen bei Betreten.","Ein lokaler Bergführer wird empfohlen.","Option: vor der Abfahrt auf den Pollux."],
+         en:["Descent over the Gornergletscher: crevasses and séracs, demanding route finding.","Check the SLF bulletin before leaving; keep reassessing the daytime warming.","Wildlife protection zone: fines for entering.","A local mountain guide is recommended.","Option: climb Pollux before the descent."]},
+  src:'Zermatt Tourisme',url:'https://zermatt.swiss/en/p/schwarztor-01tVj000005EvgLIAS'},
+ {id:'pollux',name:'Pollux',k:'peak',m:[4092],ll:[45.9278,7.7853],
+  start:{place:'Klein Matterhorn',alt:3883},gain:426,down:212,time:[210,240],grade:'PD+',
+  notes:{fr:["Souvent de la glace vive, ce qui augmente nettement la difficulté.","Grandes crevasses souvent mal recouvertes sur la traversée vers le Schwarztor.","Courte et facile par bonnes conditions ; se combine avec la descente du Schwarztor.","Données de l’itinéraire alpin du CAS (arête sud-ouest), à adapter à ski."],
+         de:["Oft blankes Eis, was die Schwierigkeit deutlich erhöht.","Grosse, oft schlecht überdeckte Spalten auf der Traverse zum Schwarztor.","Bei guten Verhältnissen kurz und einfach; kombinierbar mit der Abfahrt über das Schwarztor.","Angaben der SAC-Hochtour (Südwestgrat), für Ski anzupassen."],
+         en:["Often blank ice, which greatly increases the difficulty.","Large, often poorly covered crevasses on the traverse towards the Schwarztor.","Short and easy in good conditions; combines with the Schwarztor descent.","Figures from the SAC alpine route (south-west ridge), to adapt for skiing."]},
+  src:'CAS/SAC',url:'https://sac-cas.ch/en/huts-and-tours/sac-route-portal/pollux-1433/alpinism/from-the-station-klein-matterhorn-via-the-southwest-ridge-580'},
+ {id:'cabane-monte-rosa',name:{fr:'Cabane Monte Rosa',de:'Monte-Rosa-Hütte',en:'Monte Rosa Hut'},k:'hut',m:[2883],multi:true,ll:[45.95698,7.81459],
+  start:{place:'Rotenboden',alt:2815},gain:540,down:470,time:[210,240],
+  notes:{fr:["Traversée de glacier avec zones de crevasses : corde, baudrier, crampons et piolet indispensables.","Le tracé change chaque année avec le recul du glacier.","Rotenboden s’atteint en train du Gornergrat.","Données de l’itinéraire d’été du CAS ; en hiver, durée et dangers (avalanches) diffèrent."],
+         de:["Gletscherquerung mit Spaltenzonen: Seil, Gurt, Steigeisen und Pickel unerlässlich.","Die Route ändert sich jedes Jahr mit dem Gletscherrückgang.","Rotenboden erreicht man mit der Gornergratbahn.","Angaben der SAC-Sommerroute; im Winter unterscheiden sich Dauer und Gefahren (Lawinen)."],
+         en:["Glacier crossing with crevasse zones: rope, harness, crampons and ice axe are essential.","The route changes every year as the glacier retreats.","Rotenboden is reached by the Gornergrat railway.","Figures from the SAC summer route; in winter, duration and hazards (avalanches) differ."]},
+  src:'CAS/SAC',url:'https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/monte-rosa-huette-sac-2147000182/ski-touring/from-rotenboden-via-the-gornergletscher-554/'},
+ {id:'breithorn-jazzi',name:'Breithorn & Cima di Jazzi',k:'peaks',m:[4164,3803],ll:[45.9811,7.8947],
+  start:{place:'Klein Matterhorn',alt:3883},
+  days:[{gain:752,down:1226,time:[210],grade:'PD+ (WS+)'},{gain:980,time:[300,360],grade:'F (L)'}],
+  notes:{fr:["Jour 1 : Breithorn, Schwarztor, puis Gornergletscher encordé jusqu’à la cabane Monte Rosa.","Jour 2 : Untere Plattje, moraine et passage à pied vers le Saaser Licka, puis Cima di Jazzi et descente par le Findelgletscher jusqu’à Zermatt.","Données d’une offre guidée en groupe (3 à 6 personnes) ; matériel de glacier et DVA, pelle, sonde requis."],
+         de:["Tag 1: Breithorn, Schwarztor, dann angeseilt über den Gornergletscher zur Monte-Rosa-Hütte.","Tag 2: Untere Plattje, Moräne und Aufstieg zu Fuss zur Saaser Licka, dann Cima di Jazzi und Abfahrt über den Findelgletscher nach Zermatt.","Angaben eines geführten Gruppenangebots (3 bis 6 Personen); Gletscherausrüstung sowie LVS, Schaufel, Sonde erforderlich."],
+         en:["Day 1: Breithorn, Schwarztor, then roped down the Gornergletscher to the Monte Rosa Hut.","Day 2: Untere Plattje, moraine and a climb on foot to the Saaser Licka, then Cima di Jazzi and a descent over the Findelgletscher to Zermatt.","Figures from a guided group offer (3 to 6 people); glacier gear and transceiver, shovel, probe required."]},
+  src:'Zermatters',url:'https://www.swissactivities.com/en-gb/ski-touring/breithorn-cima-di-jazzi-ski-tour-group-zermatt/'},
+ {id:'alphubel',name:'Alphubel',k:'peak',m:[4206],ll:[46.0629,7.8639],
+  start:{place:'Täschhütte'},gain:1505,down:1505,time:[360],grade:'AD',
+  notes:{fr:["Itinéraire glaciaire exigeant : bonne condition physique indispensable.","La corde est souvent utilisée dans la montée du Feegletscher.","Un départ depuis Saas-Fee (cabane Britannia, Längflue) existe aussi."],
+         de:["Anspruchsvolle Gletschertour: gute körperliche Verfassung nötig.","Am Feegletscher wird im Aufstieg oft angeseilt.","Ein Start von Saas-Fee aus (Britanniahütte, Längflue) ist ebenfalls möglich."],
+         en:["Demanding glacier route: good physical condition needed.","The rope is often used on the Feegletscher ascent.","A start from Saas-Fee (Britannia hut, Längflue) is also possible."]},
+  src:'CAS/SAC',url:'https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/7757/ski_tour/'},
+ {id:'pointe-dufour',name:{fr:'Pointe Dufour',de:'Dufourspitze',en:'Dufourspitze'},k:'peak',m:[4634],multi:true,ll:[45.9368,7.8671],
+  start:{place:'Rotenboden',alt:2815},gain:2060,down:3020,dist:28.2,time:[660],grade:'AD+ (ZS+)',
+  season:{fr:'Mars à juin (cabane ouverte de mars à septembre)',de:'März bis Juni (Hütte von März bis September offen)',en:'March to June (hut open March to September)'},
+  notes:{fr:["Glaciers crevassés et gros séracs ; certains passages demandent de passer des skis aux crampons.","Arête ouest avec passages d’escalade (II) et longue section de cordes fixes, souvent glacées.","Vent fort sur l’arête sommitale ; altitude élevée, acclimatation et bonne forme nécessaires.","Froid du matin : couteaux à neige souvent utiles. Tard en saison, la langue du glacier peut être à nu (rappels)."],
+         de:["Zerklüftete Gletscher und grosse Seracs; stellenweise Wechsel von Ski auf Steigeisen.","Westgrat mit Kletterstellen (II) und langer Fixseilstrecke, oft vereist.","Starker Wind auf dem Gipfelgrat; grosse Höhe, Akklimatisation und gute Fitness nötig.","Morgenkälte: Harscheisen oft nützlich. Spät in der Saison kann die Gletscherzunge blank sein (Abseilen)."],
+         en:["Crevassed glaciers and large séracs; some sections need a switch from skis to crampons.","West ridge with climbing sections (grade II) and a long run of fixed ropes, often icy.","Strong wind on the summit ridge; high altitude, so acclimatisation and good fitness are needed.","Morning cold: ski crampons are often useful. Late in the season the glacier tongue can be bare (abseils)."]},
+  src:'Bergwelten',url:'https://www.bergwelten.com/t/s/21752'},
+ {id:'projet-tyndall-strahlhorn',name:{fr:'Projet : Tyndall et Strahlhorn',de:'Projekt: Tyndall und Strahlhorn',en:'Project: Tyndall and Strahlhorn'},k:'plan',m:[4190],multi:true,ll:[46.01322,7.90175],
+  legs:[
+   {l:{fr:'Couloir Tyndall (Torre di Castelfranco)',de:'Tyndall-Couloir (Torre di Castelfranco)',en:'Tyndall couloir (Torre di Castelfranco)'},
+    v:{fr:'Départ en haut du télésiège Belvedere (Macugnaga). Ski raide 38–45°, exposition E2, engagement 4/4. Corde d’environ 30 m, peaux, crampons.',
+       de:'Start oberhalb der Belvedere-Sesselbahn (Macugnaga). Steilski 38–45°, Exposition E2, Engagement 4/4. Seil von etwa 30 m, Felle, Steigeisen.',
+       en:'Start at the top of the Belvedere chairlift (Macugnaga). Steep skiing 38–45°, exposure E2, commitment 4/4. Rope of about 30 m, skins, crampons.'}},
+   {l:{fr:'Monte Moro',de:'Monte Moro',en:'Monte Moro'},
+    v:{fr:'Col à 2 853 m entre Macugnaga et Saas-Almagell. Des remontées mécaniques montent de Macugnaga au col ; leur fonctionnement en hiver est à vérifier.',
+       de:'Pass auf 2’853 m zwischen Macugnaga und Saas-Almagell. Von Macugnaga führen Bahnen zum Pass; der Winterbetrieb ist zu prüfen.',
+       en:'Pass at 2,853 m between Macugnaga and Saas-Almagell. Lifts run from Macugnaga to the pass; winter operation is to be checked.'}},
+   {l:{fr:'Strahlhorn, depuis la cabane Britannia',de:'Strahlhorn ab Britanniahütte',en:'Strahlhorn from the Britannia hut'},
+    v:{fr:'Cabane Britannia (2 861 m selon le CAS) : montée de 1 260 m en 5 h, cotation AD, 4 190 m au sommet. Glacier tout du long ; crevasses, séracs et corniches sur la dernière arête. Corde conseillée.',
+       de:'Britanniahütte (2’861 m laut SAC): Aufstieg 1’260 m in 5 Std., Schwierigkeit AD, Gipfel 4’190 m. Durchgehend Gletscher; Spalten, Seracs und Wechten am letzten Grat. Seil empfohlen.',
+       en:'Britannia hut (2,861 m per SAC): 1,260 m of ascent in 5 h, grade AD, summit at 4,190 m. Glacier throughout; crevasses, séracs and cornices on the final ridge. Rope advised.'}},
+   {l:{fr:'Retour à Zermatt par le Findelen',de:'Rückkehr nach Zermatt über das Findelen',en:'Return to Zermatt via the Findelen'},
+    v:{fr:'Pour la traversée Britannia – Zermatt par le Strahlhorn, un site de cartographie indique environ 25 km, 1 300 m de montée, 3 276 m de descente et 9 h 10. Le CAS donne pour la voie depuis Blauherd (Zermatt) la cotation D, 1 570 m de montée et 2 570 m de descente.',
+       de:'Für die Überschreitung Britannia – Zermatt über das Strahlhorn nennt ein Kartenportal rund 25 km, 1’300 m Aufstieg, 3’276 m Abfahrt und 9 Std. 10. Der SAC gibt für die Route ab Blauherd (Zermatt) die Schwierigkeit D, 1’570 m Aufstieg und 2’570 m Abfahrt an.',
+       en:'For the Britannia – Zermatt traverse over the Strahlhorn, a mapping site gives about 25 km, 1,300 m of ascent, 3,276 m of descent and 9 h 10. The SAC lists the route from Blauherd (Zermatt) as grade D, 1,570 m of ascent and 2,570 m of descent.'}}],
+  season:{fr:'Printemps (le Strahlhorn : mars à juin)',de:'Frühling (Strahlhorn: März bis Juni)',en:'Spring (Strahlhorn: March to June)'},
+  notes:{fr:["Projet en réflexion : plusieurs jours, avec le couloir Tyndall, le Strahlhorn, puis retour à Zermatt par le Findelen. Itinéraire exact et nuits à définir.","Autres options étudiées : remonter dans le couloir depuis Macugnaga (environ 1 000 m, nuit sur place) ou passer le Monte Moro et rentrer de Saas en bus.","Depuis la Suisse, les conditions du couloir sont plus difficiles à lire.","Les chiffres sont donnés tronçon par tronçon ; le total du projet n’est pas calculé. Ni dénivelé ni cotation officiels trouvés pour le couloir."],
+         de:["Projekt in Planung: mehrere Tage mit Tyndall-Couloir, Strahlhorn und Rückkehr nach Zermatt über das Findelen. Genaue Route und Übernachtungen noch offen.","Weitere geprüfte Optionen: von Macugnaga wieder im Couloir aufsteigen (rund 1’000 m, Übernachtung vor Ort) oder über den Monte Moro und mit dem Bus von Saas zurück.","Von der Schweizer Seite sind die Verhältnisse im Couloir schwerer zu beurteilen.","Die Zahlen gelten je Abschnitt; die Gesamtsumme des Projekts ist nicht berechnet. Für das Couloir wurden weder Höhenmeter noch offizielle Schwierigkeit gefunden."],
+         en:["Project under consideration: several days with the Tyndall couloir, the Strahlhorn and a return to Zermatt via the Findelen. Exact route and overnight stops still to be decided.","Other options considered: climbing back up the couloir from Macugnaga (about 1,000 m, overnight there) or crossing the Monte Moro and taking the bus back from Saas.","From the Swiss side, couloir conditions are harder to read.","Figures are given leg by leg; the project total is not calculated. No official elevation gain or grade was found for the couloir."]},
+  src:'FATMAP, CAS/SAC, Bergwelten, Wikipedia',url:'https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/7741/ski_tour/'}
+];
+const VIEWS=['conditions','itineraires','carnet'];
+
+function pickLang(){
+  try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q}catch(e){}
+  try{const s=localStorage.getItem('zermatt-lang');if(LANGS.includes(s))return s}catch(e){}
+  const n=((navigator.languages&&navigator.languages[0])||navigator.language||'en').slice(0,2).toLowerCase();
+  return LANGS.includes(n)?n:'en';
+}
+let LG=pickLang();
+const t=(k,...a)=>{const v=I18N[LG][k];return typeof v==='function'?v(...a):v};
+const tx=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[LG]||v.fr||''):v;
+const S={view:'conditions',cond:null,condLoaded:false,outings:[],outLoaded:false,favs:new Set(),filter:'tous',err:'',open:new Set(),slope:false};
+
+function h(tag,attrs,...kids){const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;
+    if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
+  for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
+  return e}
+const $=id=>document.getElementById(id);
+const lc=()=>LOCALES[LG];
+const fmtDT=iso=>{const d=new Date(iso);return d.toLocaleDateString(lc(),{weekday:'short',day:'numeric',month:'short',timeZone:TZ})+' '+t('at')+' '+d.toLocaleTimeString(lc(),{hour:'2-digit',minute:'2-digit',timeZone:TZ})};
+const fmtDay=iso=>new Date(iso).toLocaleDateString(lc(),{weekday:'long',day:'numeric',month:'long',timeZone:TZ});
+const fmtDate=ymd=>new Date(ymd+'T12:00:00').toLocaleDateString(lc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const dur=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+const num=n=>Number(n).toLocaleString(lc());
+const dec=n=>Number(n).toLocaleString(lc(),{maximumFractionDigits:1});
+const sub=s=>({'-':'−','+':'+'}[s]||'');
+const scale=lv=>h('div',{class:'scale','aria-hidden':'true'},[1,2,3,4,5].map(i=>h('span',{class:'s'+i+(i<=lv?' on':'')})));
+const temp=v=>(v<0?'−':'')+dec(Math.abs(v))+' °C';
+const asp=a=>(ASPECT[LG]&&ASPECT[LG][a])||a;
+const place=p=>(PLACE[p]&&PLACE[p][LG])||p;
+const trendTxt=c=>(TREND[LG]&&TREND[LG][c])||c;
+const probTxt=c=>(PROB[LG]&&PROB[LG][c])||c;
+const wxTxt=w=>w.code?((WXT[LG]&&WXT[LG][w.code])||w.text||''):(w.text||'');
+const windTxt=w=>w.windKmh!=null?w.windKmh+' km/h '+asp(w.windDir):(w.wind||'');
+const elevTxt=e=>{if(!e)return null;if(typeof e==='string')return e;
+  if(e.lower&&e.upper)return t('between',num(e.lower),num(e.upper));
+  if(e.lower)return t('above',num(e.lower));if(e.upper)return t('below',num(e.upper));return null};
+const routeName=r=>tx(r.name);
+const routeAlt=r=>KIND[LG][r.k]+' '+r.m.map(n=>num(n)+' m').join(' · ');
+
+/* ---------- views ---------- */
+function renderTabs(){
+  const nav=$('tabs');
+  nav.setAttribute('aria-label',t('sections'));
+  nav.replaceChildren(...VIEWS.map(v=>h('a',{href:'#'+v,'aria-current':v===S.view?'page':null},t('tab_'+v))),
+    h('div',{class:'lang',role:'group','aria-label':t('langLabel')},LANGS.map(l=>h('button',{type:'button',lang:l,'aria-pressed':l===LG?'true':'false',onclick:()=>setLang(l)},l.toUpperCase()))));
+}
+function heroConditions(){
+  const c=S.cond;
+  if(!c)return h('div',{class:'hero'},h('div',{class:'eyebrow'},'Zermatt'),h('h1',null,t('heroCond')),
+    h('p',{class:'sub'},S.condLoaded?t('noReport'):t('loadingCond')));
+  const z=c.regions[0];
+  return h('div',{class:'hero'},
+    h('div',{class:'eyebrow'},'Zermatt · '+fmtDay(c.updatedAt)),
+    h('h1',null,t('heroCond')),
+    h('div',{class:'danger-row'},
+      h('div',null,h('div',{class:'eyebrow'},t('avDanger')+' · '+z.name),
+        h('div',{class:'big'},h('div',{class:'n'},z.level+sub(z.sub)),h('div',{class:'l'},h('b',null,LABEL[LG][z.level]),h('span',null,t('outOf5'))))),
+      h('div',{class:'wx'},c.weather.map(w=>h('div',null,h('i',null,place(w.place)),h('span',null,temp(w.temp)+(wxTxt(w)?' · '+wxTxt(w):'')+(windTxt(w)?' · '+t('wind')+' '+windTxt(w):'')))),
+        c.precip&&h('div',null,h('i',null,t('precip')),h('span',null,t('precipLine',dec(c.precip.today),dec(c.precip.tomorrow)))))),
+    scale(z.level),
+    h('p',{class:'valid'},t('valid',fmtDT(c.validTo),fmtDT(c.nextBulletin))),
+    h('p',{class:'stamp'},t('updated',fmtDT(c.updatedAt))+((Date.now()-new Date(c.updatedAt))>36*36e5?t('stale'):'')));
+}
+function mainConditions(){
+  const c=S.cond;if(!c)return h('div',{class:'empty'},t('condEmpty'));
+  const regionCard=r=>h('div',{class:'card'},
+    h('div',{class:'card-head'},h('div',null,h('h3',null,t('region')+r.name),r.validFrom&&h('div',{class:'muted small'},t('validRange',fmtDT(r.validFrom),fmtDT(c.validTo)))),
+      h('div',{class:'badge'},r.level+sub(r.sub))),
+    h('p',{style:'margin:14px 0 0;font-weight:600'},t('dangerLine',LABEL[LG][r.level],r.trend?trendTxt(r.trend):'')),
+    scale(r.level),
+    r.problems&&r.problems.length?[h('hr'),r.problems.map(p=>h('div',{class:'prob'},
+      h('h4',null,probTxt(p.type),elevTxt(p.elevation)&&h('code',null,elevTxt(p.elevation))),
+      h('div',{class:'chips'},(p.aspects||[]).map(a=>h('span',null,asp(a)))),
+      tx(p.comment)&&h('p',null,tx(p.comment))))]:h('p',{class:'muted small',style:'margin:14px 0 0'},t('noProblems')));
+  return h('div',null,h('h2',null,t('snowWx')),c.regions.map(regionCard),
+    h('div',{class:'card'},h('h3',{style:'margin-bottom:14px'},t('temps')),
+      c.weather.map(w=>h('div',{class:'wxrow'},h('b',null,place(w.place),' ',h('span',{class:'muted small'},num(w.alt)+' m')),h('span',{class:'v'},temp(w.temp)+(windTxt(w)?' · '+windTxt(w):''))))));
+}
+function heroSimple(eyebrow,title,sub){return h('div',{class:'hero compact'},h('div',{class:'eyebrow'},eyebrow),h('h1',null,title),sub&&h('p',{class:'sub'},sub))}
+
+/* ---------- cartes (Leaflet chargé à la demande) ---------- */
+let leafletP=null;
+function loadLeaflet(){
+  if(window.L&&window.L.map)return Promise.resolve(window.L);
+  if(!leafletP)leafletP=new Promise((res,rej)=>{
+    const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.append(css);
+    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    s.onload=()=>window.L?res(window.L):rej(new Error('leaflet'));s.onerror=()=>{leafletP=null;rej(new Error('leaflet'))};document.head.append(s)});
+  return leafletP;
+}
+const WMTS='https://wmts.geo.admin.ch/1.0.0/';
+const baseTiles=Lf=>Lf.tileLayer(WMTS+'ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:18,attribution:'© swisstopo'});
+const slopeTiles=Lf=>Lf.tileLayer(WMTS+'ch.swisstopo-karto-hangneigung/default/current/3857/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:18,opacity:.7});
+function lv95(lat,lon){const p=(lat*3600-169028.66)/10000,l=(lon*3600-26782.5)/10000;
+  return[2600072.37+211455.93*l-10938.51*l*p-0.36*l*p*p-44.54*l*l*l,
+         1200147.07+308807.95*p+3745.25*l*l+76.63*p*p-194.56*l*l*p+119.79*p*p*p]}
+const geoUrl=ll=>{const[E,N]=lv95(ll[0],ll[1]);
+  return 'https://map.geo.admin.ch/?lang='+LG+'&topic=ech&bgLayer=ch.swisstopo.pixelkarte-farbe&layers=ch.swisstopo-karto-skitouren,ch.swisstopo-karto-hangneigung&E='+Math.round(E)+'&N='+Math.round(N)+'&zoom=9&crosshair=marker'};
+function hav(a,b){const R=6371e3,r=Math.PI/180,dA=(b[0]-a[0])*r,dO=(b[1]-a[1])*r;
+  const x=Math.sin(dA/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dO/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function profileSVG(pts){
+  const ns='http://www.w3.org/2000/svg',W=600,H=150,pl=52,pr=8,pt=10,pb=22;
+  let d=0;const xs=pts.map((p,i)=>i?(d+=hav(pts[i-1],p)):0);
+  const vals=pts.map(p=>p[2]).filter(v=>v!=null);if(!vals.length||d<=0)return null;
+  const lo=Math.floor(Math.min(...vals)/100)*100,hi=Math.ceil(Math.max(...vals)/100)*100;
+  const X=v=>pl+(v/d)*(W-pl-pr),Y=v=>pt+(1-(v-lo)/((hi-lo)||1))*(H-pt-pb);
+  const mk=(n,at,txt)=>{const e=document.createElementNS(ns,n);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e};
+  let path='',first=null,last=null;
+  pts.forEach((p,i)=>{if(p[2]==null)return;const x=X(xs[i]).toFixed(1),y=Y(p[2]).toFixed(1);path+=(path?'L':'M')+x+' '+y;if(first==null)first=x;last=x});
+  const svg=mk('svg',{viewBox:'0 0 '+W+' '+H,class:'profile',role:'img','aria-label':t('profile')});
+  svg.append(mk('path',{d:path+'L'+last+' '+(H-pb)+'L'+first+' '+(H-pb)+'Z',fill:'rgba(221,106,48,.18)'}),
+    mk('path',{d:path,fill:'none',stroke:'#dd6a30','stroke-width':2,'stroke-linejoin':'round'}),
+    mk('text',{x:pl-6,y:Y(hi)+4,'text-anchor':'end'},num(hi)+' m'),
+    mk('text',{x:pl-6,y:Y(lo)+4,'text-anchor':'end'},num(lo)+' m'),
+    mk('text',{x:W-pr,y:H-5,'text-anchor':'end'},dec(d/1000)+' km'));
+  return svg}
+function trackBlock(o){
+  const holder=h('div',{class:'trackwrap'});
+  const box=h('details',{class:'omap'},h('summary',null,t('trackMap')),holder);
+  let done=false;
+  box.addEventListener('toggle',async()=>{
+    if(!box.open||done)return;done=true;
+    try{
+      const[Lf,pts]=await Promise.all([loadLeaflet(),loadJSON(o.track)]);
+      if(!pts||!pts.length)throw new Error('track');
+      const mapEl=h('div',{class:'map'});holder.replaceChildren(mapEl,profileSVG(pts));
+      const m=Lf.map(mapEl,{scrollWheelZoom:false});baseTiles(Lf).addTo(m);
+      const ll=pts.map(p=>[p[0],p[1]]);
+      const line=Lf.polyline(ll,{color:'#dd6a30',weight:4}).addTo(m);
+      Lf.circleMarker(ll[0],{radius:7,color:'#fff',weight:2,fillColor:'#2e9d5b',fillOpacity:1}).addTo(m);
+      Lf.circleMarker(ll[ll.length-1],{radius:7,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:1}).addTo(m);
+      m.fitBounds(line.getBounds(),{padding:[20,20]});
+    }catch(e){done=false;holder.replaceChildren(h('p',{class:'muted small'},t('mapErr')))}
+  });
+  return box}
+
+/* ---------- itinéraires ---------- */
+const OV={el:null,map:null,layer:null,slope:null,fitted:false};
+const hm=m=>Math.floor(m/60)+' '+t('d_unit_h')+(m%60?' '+String(m%60).padStart(2,'0'):'');
+const timeTxt=a=>a.map(hm).join(' – ');
+const startTxt=s=>s.place+(s.alt?' ('+num(s.alt)+' m)':'');
+const dayTxt=d=>[d.gain!=null&&'+'+num(d.gain)+' m',d.down!=null&&'−'+num(d.down)+' m',d.time&&timeTxt(d.time),d.grade].filter(Boolean).join(' · ');
+function routeFacts(r){
+  const f=[];
+  if(r.start)f.push([t('d_start'),startTxt(r.start)]);
+  if(r.days)r.days.forEach((d,i)=>f.push([t('d_day',i+1),dayTxt(d)]));
+  else{
+    if(r.gain!=null)f.push([t('d_gain'),'+'+num(r.gain)+' m']);
+    if(r.down!=null)f.push([t('d_down'),'−'+num(r.down)+' m']);
+    if(r.dist)f.push([t('d_dist'),dec(r.dist)+' km']);
+    if(r.time)f.push([t('d_time'),timeTxt(r.time)]);
+    if(r.grade)f.push([t('d_grade'),tx(r.grade)]);
+  }
+  if(r.season)f.push([t('d_season'),tx(r.season)]);
+  return f}
+function routeChips(r){
+  const gain=r.gain!=null?r.gain:(r.days?r.days.reduce((s,d)=>s+(d.gain||0),0):null);
+  return[gain!=null&&'+'+num(gain)+' m',r.time&&timeTxt(r.time),r.grade&&tx(r.grade),r.days&&r.days.length+' '+(LG==='fr'?'jours':LG==='de'?'Tage':'days')].filter(Boolean)}
+function routeCard(r){
+  const fav=S.favs.has(r.id);
+  return h('article',{class:'route'},
+    h('div',{class:'top'},h('h3',null,routeName(r)),
+      h('button',{class:'star',type:'button','aria-pressed':fav?'true':'false','aria-label':(fav?t('favRemove'):t('favAdd'))+routeName(r),onclick:()=>toggleFav(r.id)},fav?'★':'☆')),
+    h('div',{class:'alt'},routeAlt(r)),r.multi&&h('span',{class:'tag'},t('multiTag')),
+    h('div',{class:'quick'},routeChips(r).map(c=>h('span',null,c))),
+    h('details',{class:'rdetail',open:S.open.has(r.id)?true:null,ontoggle:e=>{if(e.target.open)S.open.add(r.id);else S.open.delete(r.id)}},
+      h('summary',null,t('d_details')),
+      h('dl',{class:'facts'},routeFacts(r).map(([k,v])=>[h('dt',null,k),h('dd',null,v)])),
+      r.legs&&r.legs.map(g=>h('div',{class:'leg'},h('b',null,tx(g.l)),h('p',null,tx(g.v)))),
+      h('p',{class:'nh'},t('d_notes')),
+      h('ul',{class:'notes'},((r.notes&&r.notes[LG])||[]).map(n=>h('li',null,n))),
+      h('p',{class:'src muted small'},t('d_src')+' : ',h('a',{href:r.url,target:'_blank',rel:'noopener'},r.src)),
+      r.ll&&h('p',{class:'small'},h('a',{href:geoUrl(r.ll),target:'_blank',rel:'noopener'},t('d_openmap')),r.approx&&h('span',{class:'muted'},' · '+t('d_approx')))))}
+function mainRoutes(){
+  if(!OV.el)OV.el=h('div',{class:'map',id:'rmap'});
+  const list=ROUTES.filter(r=>S.filter==='tous'||(S.filter==='favoris'&&S.favs.has(r.id))||(S.filter==='multi'&&r.multi));
+  const f=(k,l)=>h('button',{type:'button','aria-pressed':S.filter===k?'true':'false',onclick:()=>{S.filter=k;renderMain()}},l);
+  return h('div',null,
+    h('div',{class:'mapbar'},h('h2',{style:'margin:0;font-size:20px'},t('mapTitle')),
+      h('button',{type:'button',class:'chipbtn','aria-pressed':S.slope?'true':'false',onclick:()=>{S.slope=!S.slope;renderMain()}},t('mapSlope'))),
+    OV.el,
+    h('div',{class:'filters',style:'margin-top:18px'},f('tous',t('fAll')),f('favoris',t('fFav')),f('multi',t('fMulti'))),
+    list.length?h('div',{class:'routes'},list.map(routeCard)):h('div',{class:'empty'},S.filter==='favoris'?t('noFav'):t('noRoute')),
+    h('p',{class:'muted small',style:'margin-top:18px'},t('disclaimer')),
+    S.err&&h('p',{class:'msg'},S.err));
+}
+async function initOverview(){
+  if(!OV.el)return;
+  try{
+    const Lf=await loadLeaflet();
+    if(!OV.map){OV.map=Lf.map(OV.el,{scrollWheelZoom:false});baseTiles(Lf).addTo(OV.map);OV.layer=Lf.layerGroup().addTo(OV.map);OV.slope=slopeTiles(Lf)}
+    OV.layer.clearLayers();const pts=[];
+    ROUTES.forEach(r=>{if(!r.ll)return;pts.push(r.ll);
+      const pop=h('div',null,h('b',null,routeName(r)),h('br'),routeAlt(r),r.approx&&[h('br'),h('i',null,t('d_approx'))],h('br'),h('a',{href:geoUrl(r.ll),target:'_blank',rel:'noopener'},t('d_openmap')));
+      Lf.circleMarker(r.ll,{radius:9,color:'#fff',weight:2,fillColor:'#dd6a30',fillOpacity:r.approx?.45:1}).bindPopup(pop).addTo(OV.layer)});
+    OV.map.invalidateSize();
+    if(!OV.fitted){OV.map.fitBounds(pts,{padding:[24,24]});OV.fitted=true}
+    if(S.slope)OV.slope.addTo(OV.map);else OV.slope.remove();
+  }catch(e){if(OV.el&&!OV.map)OV.el.replaceChildren(h('p',{class:'muted small',style:'padding:14px'},t('mapErr')))}
+}
+
+let carnetEls=null;
+function mainCarnet(){
+  const stats=h('div',{class:'stats'});const list=h('div');
+  carnetEls={stats,list};
+  const root=h('div',null,h('h2',null,t('log')),stats,list);
+  fillCarnet();return root;
+}
+function fillCarnet(){
+  if(!carnetEls)return;
+  const O=[...S.outings].sort((a,b)=>b.date.localeCompare(a.date));
+  const tg=O.reduce((s,o)=>s+(o.gain||0),0),tm=O.reduce((s,o)=>s+(o.minutes||0),0);
+  carnetEls.stats.replaceChildren(
+    h('div',{class:'stat'},h('b',null,'+'+num(tg)+' m'),h('span',null,t('statGain'))),
+    h('div',{class:'stat'},h('b',null,dur(tm)),h('span',null,t('statTime'))),
+    h('div',{class:'stat'},h('b',null,O.length),h('span',null,O.length>1?t('outings'):t('outing'))));
+  if(!O.length){carnetEls.list.replaceChildren(h('div',{class:'empty'},S.outLoaded?t('logEmpty'):t('logLoading')));return}
+  carnetEls.list.replaceChildren(...O.map(o=>h('article',{class:'outing'},
+      h('div',{class:'row'},h('h3',null,tx(o.title)),h('span',{class:'date'},fmtDate(o.date))),
+      h('div',{class:'nums'},h('span',null,'+'+num(o.gain||0)+' m'),o.minutes?h('span',null,dur(o.minutes)):null,o.distanceKm?h('span',null,dec(o.distanceKm)+' km'):null,o.maxAlt?h('span',null,t('highPoint')+num(o.maxAlt)+' m'):null),
+      tx(o.notes)&&h('p',null,tx(o.notes)),
+      o.photos&&o.photos.length?h('div',{class:'photos'},o.photos.map((p,i)=>h('a',{href:p,target:'_blank',rel:'noopener','aria-label':t('photoOpen')+(i+1)},h('img',{src:p,alt:t('photoAlt',i+1),loading:'lazy'})))):null,
+      o.track?trackBlock(o):null)));
+}
+
+/* ---------- render ---------- */
+function renderMain(){
+  const m=$('main');carnetEls=null;
+  const el=S.view==='itineraires'?mainRoutes():S.view==='carnet'?mainCarnet():mainConditions();
+  m.replaceChildren(el);if(S.view==='carnet')fillCarnet();if(S.view==='itineraires')initOverview();
+}
+function renderAll(){
+  document.documentElement.lang=LG;
+  renderTabs();
+  const hero=$('hero');
+  hero.replaceChildren(S.view==='conditions'?heroConditions():S.view==='itineraires'?heroSimple(t('eyebrowRoutes'),t('routes'),t('routesSub')):heroSimple(t('eyebrowLog'),t('log'),t('logSub')));
+  renderMain();
+  const P={conditions:['conditions.jpg','center 30%'],itineraires:['itineraires.jpg','center 22%'],carnet:['carnet.jpg','center 30%']}[S.view];
+  const ph=$('photo');ph.style.backgroundImage='url('+P[0]+')';ph.style.backgroundPosition=P[1];
+  document.title=t('title');
+  $('foot').textContent=t('foot');
+}
+function setLang(l){
+  LG=l;try{localStorage.setItem('zermatt-lang',l)}catch(e){}
+  renderAll();
+}
+
+function readView(){const v=location.hash.slice(1);S.view=VIEWS.includes(v)?v:'conditions'}
+window.addEventListener('hashchange',()=>{readView();renderAll()});
+readView();renderAll();
+
+/* ---------- data ---------- */
+const FAV_KEY='zermatt-favs';
+try{S.favs=new Set(JSON.parse(localStorage.getItem(FAV_KEY)||'[]'))}catch(e){}
+function toggleFav(id){
+  if(S.favs.has(id))S.favs.delete(id);else S.favs.add(id);
+  try{localStorage.setItem(FAV_KEY,JSON.stringify([...S.favs]))}catch(e){}
+  renderMain();
+}
+async function loadJSON(p){try{const r=await fetch(p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}}
+(async()=>{
+  S.cond=await loadJSON('conditions.json');S.condLoaded=true;
+  const o=await loadJSON('outings.json');S.outings=Array.isArray(o)?o:[];S.outLoaded=true;
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21T23:59:31+01:00",
-  "validTo": "2026-12-22T17:00:00+01:00",
-  "nextBulletin": "2026-12-22T08:00:00+01:00",
+  "updatedAt": "2026-12-23T14:46:53+01:00",
+  "validTo": "2026-12-23T17:00:00+01:00",
+  "nextBulletin": "2026-12-23T17:00:00+01:00",
   "regions": [
     {
       "name": "Zermatt",
@@ -21,9 +21,9 @@
             "lower": 2200
           },
           "comment": {
-            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix très prudent des itinéraires est nécessaire.",
-            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine defensive Routenwahl ist nötig.",
-            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Defensive route selection is required."
+            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix prudent des itinéraires est nécessaire.",
+            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine vorsichtige Routenwahl ist nötig.",
+            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Careful route selection is required."
           }
         },
         {
@@ -39,35 +39,35 @@
             "lower": 2200
           },
           "comment": {
-            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix très prudent des itinéraires est nécessaire.",
-            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine defensive Routenwahl ist nötig.",
-            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Defensive route selection is required."
+            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix prudent des itinéraires est nécessaire.",
+            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine vorsichtige Routenwahl ist nötig.",
+            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Careful route selection is required."
           }
         }
       ],
-      "validFrom": "2026-12-21T17:00:00+01:00"
+      "validFrom": "2026-12-23T08:00:00+01:00"
     }
   ],
   "weather": [
     {
       "place": "Village",
       "alt": 1620,
-      "temp": -14,
+      "temp": -4,
       "code": "fog",
-      "windKmh": 5,
+      "windKmh": 7,
       "windDir": "N"
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -27,
+      "temp": -15,
       "code": "fog",
-      "windKmh": 5,
+      "windKmh": 7,
       "windDir": "N"
     }
   ],
   "precip": {
     "today": 0.0,
-    "tomorrow": 0.0
+    "tomorrow": 0.9
   }
 }

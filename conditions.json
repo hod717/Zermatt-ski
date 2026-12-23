@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T14:46:53+01:00",
-  "validTo": "2026-12-23T17:00:00+01:00",
-  "nextBulletin": "2026-12-23T17:00:00+01:00",
+  "updatedAt": "2026-12-23T22:25:40+01:00",
+  "validTo": "2026-12-24T17:00:00+01:00",
+  "nextBulletin": "2026-12-24T08:00:00+01:00",
   "regions": [
     {
       "name": "Zermatt",
@@ -21,9 +21,9 @@
             "lower": 2200
           },
           "comment": {
-            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix prudent des itinéraires est nécessaire.",
-            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine vorsichtige Routenwahl ist nötig.",
-            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Careful route selection is required."
+            "fr": "Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. De tels endroits dangereux sont plutôt rares mais difficilement identifiables. Des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec le vent de nord-ouest se renforçant par endroits, notamment en altitude. Un choix prudent des itinéraires est important.",
+            "de": "Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Solche Gefahrenstellen sind eher selten aber schwer zu erkennen. Mit zunehmendem Nordwestwind entstehen stellenweise störanfällige Triebschneeansammlungen, besonders in der Höhe. Eine vorsichtige Routenwahl ist wichtig.",
+            "en": "Avalanches can in isolated cases be released in deep layers and reach quite a large size. Such avalanche prone locations are rather rare but are difficult to recognise. As a consequence of a strengthening northwesterly wind, avalanche prone wind slabs will form in some places, especially at elevated altitudes. Careful route selection is important."
           }
         },
         {
@@ -39,35 +39,35 @@
             "lower": 2200
           },
           "comment": {
-            "fr": "Les accumulations déjà plus anciennes de neige soufflée sont partiellement fragiles. Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. Un choix prudent des itinéraires est nécessaire.",
-            "de": "Die schon etwas älteren Triebschneeansammlungen sind teils störanfällig. Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Eine vorsichtige Routenwahl ist nötig.",
-            "en": "The somewhat older wind slabs are in some cases prone to triggering. Avalanches can in isolated cases be released in deep layers and reach quite a large size. Careful route selection is required."
+            "fr": "Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille assez importante. De tels endroits dangereux sont plutôt rares mais difficilement identifiables. Des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec le vent de nord-ouest se renforçant par endroits, notamment en altitude. Un choix prudent des itinéraires est important.",
+            "de": "Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und recht gross werden. Solche Gefahrenstellen sind eher selten aber schwer zu erkennen. Mit zunehmendem Nordwestwind entstehen stellenweise störanfällige Triebschneeansammlungen, besonders in der Höhe. Eine vorsichtige Routenwahl ist wichtig.",
+            "en": "Avalanches can in isolated cases be released in deep layers and reach quite a large size. Such avalanche prone locations are rather rare but are difficult to recognise. As a consequence of a strengthening northwesterly wind, avalanche prone wind slabs will form in some places, especially at elevated altitudes. Careful route selection is important."
           }
         }
       ],
-      "validFrom": "2026-12-23T08:00:00+01:00"
+      "validFrom": "2026-12-23T17:00:00+01:00"
     }
   ],
   "weather": [
     {
       "place": "Village",
       "alt": 1620,
-      "temp": -4,
-      "code": "fog",
-      "windKmh": 7,
+      "temp": -8,
+      "code": "partlycloudy",
+      "windKmh": 10,
       "windDir": "N"
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -15,
-      "code": "fog",
-      "windKmh": 7,
+      "temp": -21,
+      "code": "fair",
+      "windKmh": 10,
       "windDir": "N"
     }
   ],
   "precip": {
     "today": 0.0,
-    "tomorrow": 0.9
+    "tomorrow": 1.4
   }
 }

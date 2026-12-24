@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T09:26:36+01:00",
-  "validTo": "2026-12-24T17:00:00+01:00",
-  "nextBulletin": "2026-12-24T17:00:00+01:00",
+  "updatedAt": "2026-12-24T17:29:54+01:00",
+  "validTo": "2026-12-25T17:00:00+01:00",
+  "nextBulletin": "2026-12-25T08:00:00+01:00",
   "regions": [
     {
       "name": "Zermatt",
@@ -21,12 +21,12 @@
             "NW"
           ],
           "elevation": {
-            "lower": 2200
+            "lower": 2000
           },
           "comment": {
-            "fr": "Des couches fragiles marquées profondes dans le manteau neigeux peuvent encore être déclenchées par des amateurs de sports d'hiver. Des avalanches peuvent devenir grandes. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Par ailleurs, des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec le vent de nord fort. Les randonnées et descentes hors-piste demandent une expérience dans l'évaluation du danger d'avalanche.",
-            "de": "Ausgeprägte Schwachschichten tief in der Schneedecke können weiterhin von Wintersportlern ausgelöst werden. Lawinen können gross werden. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Mit starkem Nordwind entstehen zudem störanfällige Triebschneeansammlungen. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr.",
-            "en": "Distinct weak layers deep in the old snowpack can still be released by winter sport participants. Avalanches can reach large size. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. As a consequence of a strong northerly wind, avalanche prone wind slabs will form as well. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger."
+            "fr": "Des couches fragiles marquées profondes dans le manteau neigeux peuvent encore être déclenchées par des amateurs de sports d'hiver. Des avalanches peuvent devenir grandes. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Par ailleurs, des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec le vent de nord fort à tempétueux. Les randonnées et descentes hors-piste demandent de l' expérience dans l'évaluation du danger d'avalanche et de la retenue.",
+            "de": "Ausgeprägte Schwachschichten tief in der Schneedecke können weiterhin von Wintersportlern ausgelöst werden. Lawinen können gross werden. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Mit starkem bis stürmischem Nordwind entstehen zudem störanfällige Triebschneeansammlungen. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr und Vorsicht.",
+            "en": "Distinct weak layers deep in the old snowpack can still be released by winter sport participants. Avalanches can reach large size. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. As a consequence of a strong to storm force northerly wind, avalanche prone wind slabs will form as well. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger and caution."
           }
         },
         {
@@ -42,38 +42,38 @@
             "NW"
           ],
           "elevation": {
-            "lower": 2200
+            "lower": 2000
           },
           "comment": {
-            "fr": "Des couches fragiles marquées profondes dans le manteau neigeux peuvent encore être déclenchées par des amateurs de sports d'hiver. Des avalanches peuvent devenir grandes. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Par ailleurs, des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec le vent de nord fort. Les randonnées et descentes hors-piste demandent une expérience dans l'évaluation du danger d'avalanche.",
-            "de": "Ausgeprägte Schwachschichten tief in der Schneedecke können weiterhin von Wintersportlern ausgelöst werden. Lawinen können gross werden. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Mit starkem Nordwind entstehen zudem störanfällige Triebschneeansammlungen. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr.",
-            "en": "Distinct weak layers deep in the old snowpack can still be released by winter sport participants. Avalanches can reach large size. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. As a consequence of a strong northerly wind, avalanche prone wind slabs will form as well. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger."
+            "fr": "Des couches fragiles marquées profondes dans le manteau neigeux peuvent encore être déclenchées par des amateurs de sports d'hiver. Des avalanches peuvent devenir grandes. Des bruits sourds et des fissures lors du passage sur le manteau neigeux peuvent attirer l'attention sur le danger. Par ailleurs, des accumulations de neige soufflée susceptibles d'être déclenchées se forment avec le vent de nord fort à tempétueux. Les randonnées et descentes hors-piste demandent de l' expérience dans l'évaluation du danger d'avalanche et de la retenue.",
+            "de": "Ausgeprägte Schwachschichten tief in der Schneedecke können weiterhin von Wintersportlern ausgelöst werden. Lawinen können gross werden. Wummgeräusche und Risse beim Betreten der Schneedecke können auf die Gefahr hinweisen. Mit starkem bis stürmischem Nordwind entstehen zudem störanfällige Triebschneeansammlungen. Touren und Variantenabfahrten erfordern Erfahrung in der Beurteilung der Lawinengefahr und Vorsicht.",
+            "en": "Distinct weak layers deep in the old snowpack can still be released by winter sport participants. Avalanches can reach large size. Whumpfing sounds and the formation of shooting cracks when stepping on the snowpack can indicate the danger. As a consequence of a strong to storm force northerly wind, avalanche prone wind slabs will form as well. Backcountry touring and other off-piste activities call for experience in the assessment of avalanche danger and caution."
           }
         }
       ],
-      "validFrom": "2026-12-24T08:00:00+01:00"
+      "validFrom": "2026-12-24T17:00:00+01:00"
     }
   ],
   "weather": [
     {
       "place": "Village",
       "alt": 1620,
-      "temp": -2,
+      "temp": 0,
       "code": "cloudy",
-      "windKmh": 13,
+      "windKmh": 20,
       "windDir": "N"
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -15,
-      "code": "partlycloudy",
-      "windKmh": 13,
+      "temp": -10,
+      "code": "cloudy",
+      "windKmh": 20,
       "windDir": "N"
     }
   ],
   "precip": {
-    "today": 0.7,
-    "tomorrow": 7.9
+    "today": 0.6,
+    "tomorrow": 6.7
   }
 }

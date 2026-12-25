@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T22:59:24+01:00",
+  "updatedAt": "2026-12-25T13:13:14+01:00",
   "validTo": "2026-12-25T17:00:00+01:00",
-  "nextBulletin": "2026-12-25T08:00:00+01:00",
+  "nextBulletin": "2026-12-25T17:00:00+01:00",
   "regions": [
     {
       "name": "Zermatt",
@@ -51,29 +51,29 @@
           }
         }
       ],
-      "validFrom": "2026-12-24T17:00:00+01:00"
+      "validFrom": "2026-12-25T08:00:00+01:00"
     }
   ],
   "weather": [
     {
       "place": "Village",
       "alt": 1620,
-      "temp": 2,
-      "code": "cloudy",
-      "windKmh": 21,
+      "temp": 3,
+      "code": "partlycloudy",
+      "windKmh": 12,
       "windDir": "N"
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -11,
-      "code": "cloudy",
-      "windKmh": 21,
+      "temp": -8,
+      "code": "partlycloudy",
+      "windKmh": 12,
       "windDir": "N"
     }
   ],
   "precip": {
-    "today": 0.1,
-    "tomorrow": 6.1
+    "today": 0.0,
+    "tomorrow": 0.0
   }
 }

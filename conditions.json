@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T18:40:16+01:00",
+  "updatedAt": "2026-12-26T22:48:58+01:00",
   "validTo": "2026-12-27T17:00:00+01:00",
   "nextBulletin": "2026-12-27T08:00:00+01:00",
   "regions": [
@@ -56,22 +56,22 @@
     {
       "place": "Village",
       "alt": 1620,
-      "temp": 2,
+      "temp": 1,
       "code": "clearsky",
-      "windKmh": 5,
+      "windKmh": 6,
       "windDir": "N"
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -10,
+      "temp": -11,
       "code": "clearsky",
-      "windKmh": 5,
+      "windKmh": 6,
       "windDir": "N"
     }
   ],
   "precip": {
     "today": 0.0,
-    "tomorrow": 1.6
+    "tomorrow": 3.4
   }
 }

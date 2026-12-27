@@ -153,6 +153,28 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0
 .leaflet-container{font:inherit}
 .leg{margin:12px 0}.leg b{display:block}.leg p{margin:2px 0 0;font-size:15px;overflow-wrap:anywhere}
 .facts dd,.notes li{overflow-wrap:anywhere}
+
+.wgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.wcard{position:relative;background:var(--card);background-image:linear-gradient(160deg,rgba(110,185,230,.20),rgba(255,255,255,0) 55%);border:1px solid var(--line);border-radius:22px;padding:20px;min-width:0;box-shadow:0 8px 24px rgba(20,33,46,.07)}
+.wcard h3{margin:0;font-size:22px;letter-spacing:-.01em}
+.whead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.chip{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:#d8f3e3;color:#14583a}.chip.late{background:#fde9c4;color:#7a4a05}
+.wmain{display:flex;gap:18px;align-items:center;margin:8px 0 6px;flex-wrap:wrap}
+.dial{width:140px;height:140px;color:var(--fg);flex:none;display:block}
+.wfacts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;min-width:0}
+.wfacts dt{color:var(--muted);font-size:14px}.wfacts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{width:100%;height:auto;display:block;color:var(--fg)}
+.wlegend{margin-top:18px}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchips span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;color:#14212e}
+.fcrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.fcell{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:46px;color:var(--fg)}
+.fh{font-size:12px;color:var(--muted)}
+.fcell b{font-size:14px;padding:3px 0;width:100%;text-align:center;border-radius:8px;color:#14212e}
+.wlinks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.wlink{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--fg)}
+.wlink span{color:var(--accent);font-weight:600;font-size:14px}
 footer{padding-block:8px 40px;color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:no-preference){.route,.outing,.card{transition:border-color .15s}.route:hover{border-color:var(--accent)}}
 </style>
@@ -513,8 +535,184 @@ function mainIce(){
       h('p',{class:'muted small',style:'margin-top:12px'},t('iceSrc')+' : ',ICE_SRC.map((x,i)=>[i?' · ':'',h('a',{href:x[1],target:'_blank',rel:'noopener'},x[0])]))),
     h('p',{class:'muted small',style:'margin-top:18px'},t('iceDisc')));
 }
+/* ---------- onglet Vent ---------- */
+Object.assign(I18N.fr,{
+ tab_vent:'Vent',eyebrowWind:'Zermatt · Vent',w_title:'Vent à Zermatt',
+ w_sub:'Mesures officielles MeteoSwiss toutes les 10 minutes, prévision de modèle et balises des pilotes de la région.',
+ w_now:'à l’instant',w_min:n=>'il y a '+n+' min',w_hour:n=>'il y a '+n+' h',
+ w_gust:'Rafales',w_from:'Vent de',w_temp:'Température',w_last:'Dernières heures',
+ w_scale:'Vitesse du vent (km/h)',w_scaleNote:'Échelle de couleurs indicative. Elle ne dit pas si une sortie ou un vol est possible.',
+ w_fc:'Prévision',w_fcNote:'Prévision de modèle (MET Norway), indicative. Si elle diffère de la mesure, la mesure prime.',
+ w_beacons:'Balises des pilotes',w_beaconsSub:'Le Zermatt Flight Club exploite des balises sur Holfuy. Elles montrent le vent au décollage et à l’atterrissage.',
+ w_open:'Voir en direct',w_mp:'Vue d’ensemble Matterhorn Paradise',
+ w_none:'Aucune mesure disponible pour le moment.',w_noneLink:'Voir les mesures MeteoSwiss',
+ w_from_hint:'Le triangle indique d’où vient le vent.',
+ w_src:'Source des mesures : MeteoSwiss (données ouvertes). Prévision : MET Norway. Balises : Holfuy / Zermatt Flight Club.',
+ w_disc:'Informations indicatives. Le vent change vite et varie beaucoup d’un endroit à l’autre en montagne : la décision de partir ou de voler reste la tienne.',
+ w_b1:'Riffelberg · décollage',w_b2:'Rothorn Sud',w_b3:'Atterrissage',w_b4:'Petit Cervin'});
+Object.assign(I18N.de,{
+ tab_vent:'Wind',eyebrowWind:'Zermatt · Wind',w_title:'Wind in Zermatt',
+ w_sub:'Offizielle MeteoSchweiz-Messungen alle 10 Minuten, Modellvorhersage und Stationen der Piloten in der Region.',
+ w_now:'gerade eben',w_min:n=>'vor '+n+' Min.',w_hour:n=>'vor '+n+' Std.',
+ w_gust:'Böen',w_from:'Wind aus',w_temp:'Temperatur',w_last:'Letzte Stunden',
+ w_scale:'Windgeschwindigkeit (km/h)',w_scaleNote:'Richtwerte für die Farbskala. Sie sagt nicht, ob eine Tour oder ein Flug möglich ist.',
+ w_fc:'Vorhersage',w_fcNote:'Modellvorhersage (MET Norwegen), nur ein Richtwert. Weicht sie von der Messung ab, gilt die Messung.',
+ w_beacons:'Pilotenstationen',w_beaconsSub:'Der Zermatt Flight Club betreibt Stationen auf Holfuy. Sie zeigen den Wind am Startplatz und am Landeplatz.',
+ w_open:'Live ansehen',w_mp:'Übersicht Matterhorn Paradise',
+ w_none:'Im Moment ist keine Messung verfügbar.',w_noneLink:'MeteoSchweiz-Messwerte ansehen',
+ w_from_hint:'Das Dreieck zeigt, woher der Wind kommt.',
+ w_src:'Quelle der Messungen: MeteoSchweiz (Open Data). Vorhersage: MET Norwegen. Stationen: Holfuy / Zermatt Flight Club.',
+ w_disc:'Richtwerte. Der Wind ändert sich schnell und variiert in den Bergen stark von Ort zu Ort: Die Entscheidung zu starten oder zu fliegen liegt bei dir.',
+ w_b1:'Riffelberg · Startplatz',w_b2:'Rothorn Süd',w_b3:'Landeplatz',w_b4:'Klein Matterhorn'});
+Object.assign(I18N.en,{
+ tab_vent:'Wind',eyebrowWind:'Zermatt · Wind',w_title:'Wind in Zermatt',
+ w_sub:'Official MeteoSwiss readings every 10 minutes, a model forecast and the local pilots’ stations.',
+ w_now:'just now',w_min:n=>n+' min ago',w_hour:n=>n+' h ago',
+ w_gust:'Gusts',w_from:'Wind from',w_temp:'Temperature',w_last:'Last hours',
+ w_scale:'Wind speed (km/h)',w_scaleNote:'Indicative colour scale. It does not say whether a tour or a flight is possible.',
+ w_fc:'Forecast',w_fcNote:'Model forecast (MET Norway), indicative. If it differs from the measurement, the measurement wins.',
+ w_beacons:'Pilots’ stations',w_beaconsSub:'The Zermatt Flight Club runs stations on Holfuy. They show the wind at take-off and landing.',
+ w_open:'See live',w_mp:'Matterhorn Paradise overview',
+ w_none:'No reading available right now.',w_noneLink:'See MeteoSwiss readings',
+ w_from_hint:'The triangle shows where the wind comes from.',
+ w_src:'Source of the readings: MeteoSwiss (open data). Forecast: MET Norway. Stations: Holfuy / Zermatt Flight Club.',
+ w_disc:'Indicative information. Wind changes quickly and varies a lot from place to place in the mountains: the decision to head out or fly is yours.',
+ w_b1:'Riffelberg · take-off',w_b2:'Rothorn South',w_b3:'Landing',w_b4:'Klein Matterhorn'});
 
-const VIEWS=['conditions','itineraires','glace','carnet'];
+const WCOMP=['N','NE','E','SE','S','SW','W','NW'];
+const WCOLORS=[[5,'#a9e3f2'],[12,'#86dcc0'],[20,'#c4e56e'],[30,'#f5d85c'],[40,'#f5a85a'],[1e9,'#e8695a']];
+const WSCALE=['0–5','6–12','13–20','21–30','31–40','> 40'];
+const wcol=v=>(WCOLORS.find(c=>v<=c[0])||WCOLORS[5])[1];
+const wcomp=d=>asp(WCOMP[Math.round(d/45)%8]);
+const WBEACONS=[['w_b1','1638'],['w_b2','1639'],['w_b3','1164'],['w_b4','1287']];
+const WBASE='https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/';
+const W={live:{}};
+
+function parseWindCsv(text,unit){
+  const L=String(text).split(/\r?\n/).filter(x=>x.trim());if(L.length<2)return[];
+  const cl=x=>x.trim().replace(/^\uFEFF/,'').replace(/"/g,'');
+  const H=L[0].split(';').map(cl);
+  const ix=n=>H.indexOf(n);const it=H.includes('reference_timestamp')?ix('reference_timestamp'):ix('time');
+  const k=unit==='km/h'?1:3.6;const out=[];
+  for(const line of L.slice(1)){
+    const c=line.split(';').map(cl);const s=c[it]||'';
+    const m=/^(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)$/.exec(s);
+    const t=m?Date.UTC(+m[3],+m[2]-1,+m[1],+m[4],+m[5]):Date.parse(s.replace(' ','T')+(/Z|[+-]\d\d:?\d\d$/.test(s)?'':'Z'));
+    if(!isFinite(t))continue;
+    const f=n=>{const i=ix(n);if(i<0)return null;const v=parseFloat(c[i]);return isFinite(v)?v:null};
+    const sp=f('fkl010z0'),g=f('fkl010z1'),d=f('dkl010z0'),tp=f('tre200s0');
+    if(sp==null&&g==null&&d==null&&tp==null)continue;
+    out.push({t,kmh:sp==null?null:Math.round(sp*k),gust:g==null?null:Math.round(g*k),dir:d==null?null:Math.round(d)%360,temp:tp});
+  }
+  return out.sort((a,b)=>a.t-b.t).slice(-24);
+}
+function staticSeries(st){return (st.series||[]).map(p=>({t:Date.parse(p.t),kmh:p.kmh??null,gust:p.gust??null,dir:p.dir??null,temp:p.temp??null})).filter(p=>isFinite(p.t))}
+function stationSeries(st){
+  const a=staticSeries(st),b=W.live[st.abbr]||[];
+  if(b.length&&(!a.length||b[b.length-1].t>=a[a.length-1].t))return b;
+  return a;
+}
+async function liveStation(abbr,unit){
+  const a=abbr.toLowerCase();
+  const r=await fetch(WBASE+a+'/ogd-smn_'+a+'_t_now.csv',{cache:'no-store'});
+  if(!r.ok)throw new Error('http '+r.status);
+  return parseWindCsv(await r.text(),unit);
+}
+async function refreshWind(){
+  const c=await loadJSON('conditions.json');if(c)S.cond=c;
+  const w=S.cond&&S.cond.wind;
+  if(w&&w.stations)await Promise.all(w.stations.map(async st=>{
+    try{const s=await liveStation(st.abbr,w.unit);if(s.length)W.live[st.abbr]=s}catch(e){}}));
+}
+function ageMin(t){return Math.max(0,Math.round((Date.now()-t)/60000))}
+function ageTxt(t){const m=ageMin(t);return m<1?t_('w_now'):m<90?t_('w_min',m):t_('w_hour',Math.round(m/60))}
+const t_=(k,...a)=>t(k,...a);
+function windTick(){
+  document.querySelectorAll('#main .age').forEach(e=>{const tt=+e.dataset.t;e.textContent=ageTxt(tt);e.className='age chip '+(ageMin(tt)<=30?'ok':'late')});
+}
+function startWind(){
+  setInterval(windTick,60000);
+  setInterval(async()=>{await refreshWind();if(S.view==='vent')renderAll()},300000);
+  refreshWind().then(()=>{if(S.view==='vent')renderAll()});
+}
+
+const whm=ms=>new Date(ms).toLocaleTimeString(lc(),{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+function dialSvg(kmh,dir){
+  const col=wcol(kmh==null?0:kmh);
+  const tri=dir==null?'':'<g transform="rotate('+dir+' 70 70)"><polygon points="70,26 60,6 80,6" fill="'+col+'" stroke="#14212e" stroke-width="2" stroke-linejoin="round"/></g>';
+  const lab=[['N',70,22],['E',122,74],['S',70,126],['W',18,74]].map(a=>'<text x="'+a[1]+'" y="'+a[2]+'" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">'+asp(a[0])+'</text>').join('');
+  return '<svg class="dial" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="52" fill="'+col+'" fill-opacity=".28" stroke="'+col+'" stroke-width="8"/>'+lab+tri+
+    '<text x="70" y="76" text-anchor="middle" font-size="30" font-weight="800" fill="currentColor">'+(kmh==null?'–':kmh)+'</text>'+
+    '<text x="70" y="92" text-anchor="middle" font-size="11" fill="currentColor" opacity=".65">km/h</text></svg>';
+}
+function barsSvg(ser){
+  const pts=ser.filter(p=>p.kmh!=null);if(pts.length<2)return null;
+  const W_=336,H_=96,top=8,bot=18,n=pts.length,bw=W_/n;
+  const mx=Math.max(30,...pts.map(p=>Math.max(p.kmh,p.gust||0)));
+  const y=v=>top+(H_-top-bot)*(1-v/mx);
+  let g='';
+  pts.forEach((p,i)=>{
+    const x=i*bw+1.5,h_=Math.max(2,(H_-top-bot)*p.kmh/mx);
+    g+='<rect x="'+x.toFixed(1)+'" y="'+(H_-bot-h_).toFixed(1)+'" width="'+(bw-3).toFixed(1)+'" height="'+h_.toFixed(1)+'" rx="3" fill="'+wcol(p.kmh)+'"/>';
+    if(p.gust!=null&&p.gust>p.kmh)g+='<line x1="'+(x+(bw-3)/2).toFixed(1)+'" x2="'+(x+(bw-3)/2).toFixed(1)+'" y1="'+y(p.gust).toFixed(1)+'" y2="'+y(p.kmh).toFixed(1)+'" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>';
+  });
+  g+='<text x="0" y="'+(H_-3)+'" font-size="10" fill="currentColor" opacity=".6">'+whm(pts[0].t)+'</text><text x="'+W_+'" y="'+(H_-3)+'" font-size="10" fill="currentColor" opacity=".6" text-anchor="end">'+whm(pts[pts.length-1].t)+'</text>';
+  return '<svg class="bars" viewBox="0 0 '+W_+' '+H_+'" role="img" aria-label="'+t('w_last')+'">'+g+'</svg>';
+}
+function svgEl(html){const d=document.createElement('div');d.innerHTML=html;return d.firstChild}
+function windCard(st){
+  const ser=stationSeries(st);
+  const last=[...ser].reverse().find(p=>p.kmh!=null)||ser[ser.length-1];
+  if(!last)return null;
+  const rows=[];
+  if(last.gust!=null)rows.push([t('w_gust'),last.gust+' km/h']);
+  if(last.dir!=null)rows.push([t('w_from'),wcomp(last.dir)+' · '+last.dir+'°']);
+  if(last.temp!=null)rows.push([t('w_temp'),temp(last.temp)]);
+  const bars=barsSvg(ser);
+  return h('article',{class:'wcard'},
+    h('div',{class:'whead'},h('div',null,h('h3',null,st.name),st.alt?h('div',{class:'muted small'},num(st.alt)+' m'):null),
+      h('span',{class:'age chip '+(ageMin(last.t)<=30?'ok':'late'),'data-t':last.t},ageTxt(last.t))),
+    h('div',{class:'wmain'},svgEl(dialSvg(last.kmh,last.dir)),
+      h('dl',{class:'wfacts'},rows.map(r=>[h('dt',null,r[0]),h('dd',null,r[1])]))),
+    bars?h('div',null,h('div',{class:'nh'},t('w_last')),svgEl(bars)):null);
+}
+function fcCell(p){
+  const col=wcol(p.kmh);
+  const ar='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g transform="rotate('+((p.dir+180)%360)+' 12 12)"><path d="M12 3 L18 15 L12 12 L6 15 Z" fill="currentColor"/></g></svg>';
+  return h('div',{class:'fcell','aria-label':wcomp(p.dir)+' '+p.kmh+' km/h'},
+    h('span',{class:'fh'},new Date(p.t).toLocaleTimeString(lc(),{hour:'2-digit',minute:'2-digit',timeZone:TZ}).replace(/:00$/,'')),
+    svgEl(ar),h('b',{style:'background:'+col},p.kmh));
+}
+function windLegend(){
+  return h('div',{class:'wlegend'},h('div',{class:'nh'},t('w_scale')),
+    h('div',{class:'wchips'},WCOLORS.map((c,i)=>h('span',{style:'background:'+c[1]},WSCALE[i]))),
+    h('p',{class:'muted small',style:'margin:8px 0 0'},t('w_scaleNote')));
+}
+function mainWind(){
+  const c=S.cond,w=c&&c.wind,stations=w&&w.stations||[];
+  const cards=stations.map(windCard).filter(Boolean);
+  const fcs=(c&&c.weather||[]).filter(x=>x.fc&&x.fc.length);
+  const hl=LG==='fr'?'fr':'en';
+  return h('div',null,
+    cards.length?h('div',{class:'wgrid'},cards):h('div',{class:'card'},h('p',{class:'muted small',style:'margin:0 0 8px'},t('w_none')),
+      h('a',{href:'https://www.meteoswiss.admin.ch/weather/measurement-values-and-satellite-images/measurement-values-at-meteorological-stations.html',target:'_blank',rel:'noopener'},t('w_noneLink'))),
+    cards.length?h('p',{class:'muted small',style:'margin:10px 2px 0'},t('w_from_hint')):null,
+    windLegend(),
+    fcs.length?h('div',{style:'margin-top:26px'},h('h2',null,t('w_fc')),
+      fcs.map(x=>h('div',{class:'card'},h('h3',{style:'font-size:18px;margin-bottom:10px'},place(x.place)+' ',h('span',{class:'muted small'},num(x.alt)+' m')),
+        h('div',{class:'fcrow'},x.fc.map(fcCell)))),
+      h('p',{class:'muted small',style:'margin-top:10px'},t('w_fcNote'))):null,
+    h('h2',{style:'margin-top:30px'},t('w_beacons')),
+    h('p',{class:'muted small',style:'margin:-6px 0 14px'},t('w_beaconsSub')),
+    h('div',{class:'wlinks'},WBEACONS.map(b=>h('a',{class:'wlink',href:'https://holfuy.com/'+hl+'/weather/'+b[1],target:'_blank',rel:'noopener'},
+        h('b',null,t(b[0])),h('span',null,t('w_open')+' ↗'))),
+      h('a',{class:'wlink',href:'https://shop.matterhornparadise.ch/en/Information/Weather-wind-and-webcams/Wind',target:'_blank',rel:'noopener'},
+        h('b',null,t('w_mp')),h('span',null,t('w_open')+' ↗'))),
+    h('p',{class:'muted small',style:'margin-top:22px'},t('w_src')),
+    h('p',{class:'muted small'},t('w_disc')));
+}
+
+const VIEWS=['conditions','vent','itineraires','glace','carnet'];
 
 function pickLang(){
   try{const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q}catch(e){}
@@ -744,16 +942,16 @@ function fillCarnet(){
 /* ---------- render ---------- */
 function renderMain(){
   const m=$('main');carnetEls=null;
-  const el=S.view==='itineraires'?mainRoutes():S.view==='glace'?mainIce():S.view==='carnet'?mainCarnet():mainConditions();
+  const el=S.view==='vent'?mainWind():S.view==='itineraires'?mainRoutes():S.view==='glace'?mainIce():S.view==='carnet'?mainCarnet():mainConditions();
   m.replaceChildren(el);if(S.view==='carnet')fillCarnet();if(S.view==='itineraires')initOverview();
 }
 function renderAll(){
   document.documentElement.lang=LG;
   renderTabs();
   const hero=$('hero');
-  hero.replaceChildren(S.view==='conditions'?heroConditions():S.view==='itineraires'?heroSimple(t('eyebrowRoutes'),t('routes'),t('routesSub')):S.view==='glace'?heroSimple(t('eyebrowIce'),t('ice'),t('iceSub')):heroSimple(t('eyebrowLog'),t('log'),t('logSub')));
+  hero.replaceChildren(S.view==='conditions'?heroConditions():S.view==='itineraires'?heroSimple(t('eyebrowRoutes'),t('routes'),t('routesSub')):S.view==='vent'?heroSimple(t('eyebrowWind'),t('w_title'),t('w_sub')):S.view==='glace'?heroSimple(t('eyebrowIce'),t('ice'),t('iceSub')):heroSimple(t('eyebrowLog'),t('log'),t('logSub')));
   renderMain();
-  const P={conditions:['conditions.jpg','center 30%'],itineraires:['itineraires.jpg','center 22%'],carnet:['carnet.jpg','center 30%'],glace:['2026-12-22-stafel-1.jpg','center 62%']}[S.view];
+  const P={conditions:['conditions.jpg','center 30%'],itineraires:['itineraires.jpg','center 22%'],carnet:['carnet.jpg','center 30%'],glace:['2026-12-22-stafel-1.jpg','center 62%'],vent:['conditions.jpg','center 55%']}[S.view];
   const ph=$('photo');ph.style.backgroundImage='url('+P[0]+')';ph.style.backgroundPosition=P[1];
   document.title=t('title');
   $('foot').textContent=t('foot');
@@ -779,7 +977,7 @@ async function loadJSON(p){try{const r=await fetch(p,{cache:'no-cache'});return 
 (async()=>{
   S.cond=await loadJSON('conditions.json');S.condLoaded=true;
   const o=await loadJSON('outings.json');S.outings=Array.isArray(o)?o:[];S.outLoaded=true;
-  renderAll();
+  renderAll();startWind();
 })();
 </script>
 </body>

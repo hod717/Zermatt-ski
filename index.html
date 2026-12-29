@@ -763,7 +763,7 @@ function renderTabs(){
 function heroConditions(){
   const c=S.cond;
   if(!c)return h('div',{class:'hero'},h('div',{class:'eyebrow'},'Zermatt'),h('h1',null,t('heroCond')),
-    h('p',{class:'sub'},S.condLoaded?t('noReport'):t('loadingCond')));
+    h('p',{class:'sub'},S.condLoaded?t('noReport'):t('loadingCond')),snowLines());
   const z=c.regions[0];
   return h('div',{class:'hero'},
     h('div',{class:'eyebrow'},'Zermatt · '+fmtDay(c.updatedAt)),
@@ -774,8 +774,20 @@ function heroConditions(){
       h('div',{class:'wx'},c.weather.map(w=>h('div',null,h('i',null,place(w.place)),h('span',null,temp(w.temp)+(wxTxt(w)?' · '+wxTxt(w):'')+(windTxt(w)?' · '+t('wind')+' '+windTxt(w):'')))),
         c.precip&&h('div',null,h('i',null,t('precip')),h('span',null,t('precipLine',dec(c.precip.today),dec(c.precip.tomorrow)))))),
     scale(z.level),
+    snowLines(),
     h('p',{class:'valid'},t('valid',fmtDT(c.validTo),fmtDT(c.nextBulletin))),
     h('p',{class:'stamp'},t('updated',fmtDT(c.updatedAt))+((Date.now()-new Date(c.updatedAt))>36*36e5?t('stale'):'')));
+}
+/* Qualité de la neige : relevé manuel, modifier la date et les textes ici */
+const SNOW={date:'2026-12-29',
+ fr:{title:'Qualité de la neige',piste:'Pistes : neige majoritairement dure à très dure.',off:'Hors-piste (estimation) : neige travaillée par le vent et plaques en altitude, croûte probable sur les pentes au sud.',link:'Bulletin avalanches (White Risk)',on:'Relevé du '},
+ de:{title:'Schneequalität',piste:'Pisten: überwiegend hart bis sehr hart.',off:'Abseits der Pisten (Schätzung): windbearbeiteter Schnee und Schneebretter in der Höhe, an Südhängen wahrscheinlich Harschdeckel.',link:'Lawinenbulletin (White Risk)',on:'Stand: '},
+ en:{title:'Snow quality',piste:'Pistes: mostly hard to very hard.',off:'Off-piste (estimate): wind-affected snow and slabs higher up, crust likely on south-facing slopes.',link:'Avalanche bulletin (White Risk)',on:'As of '}};
+function snowLines(){const x=SNOW[LG];
+  return h('div',{style:'margin-top:12px'},
+    h('p',{style:'margin:0 0 4px;font-weight:600'},x.title+' · '+x.on+fmtDay(SNOW.date+'T12:00:00+01:00')),
+    h('p',{style:'margin:0 0 4px'},x.piste),h('p',{style:'margin:0 0 4px'},x.off),
+    h('a',{href:'https://whiterisk.ch/'+LG+'/conditions',target:'_blank',rel:'noopener',style:'color:inherit;font-weight:600;text-decoration:underline'},CHECK_SLF[LG]));
 }
 function mainConditions(){
   const c=S.cond;if(!c)return h('div',{class:'empty'},t('condEmpty'));
@@ -887,11 +899,13 @@ function routeCard(r){
       h('ul',{class:'notes'},((r.notes&&r.notes[LG])||[]).map(n=>h('li',null,n))),
       h('p',{class:'src muted small'},t('d_src')+' : ',h('a',{href:r.url,target:'_blank',rel:'noopener'},r.src)),
       r.ll&&h('p',{class:'small'},h('a',{href:geoUrl(r.ll),target:'_blank',rel:'noopener'},t('d_openmap')),r.approx&&h('span',{class:'muted'},' · '+t('d_approx')))))}
+const CHECK_SLF={fr:'Avant de partir, consulte le bulletin avalanches sur White Risk',de:'Vor der Tour das Lawinenbulletin auf White Risk lesen',en:'Before you go, check the avalanche bulletin on White Risk'};
 function mainRoutes(){
   if(!OV.el)OV.el=h('div',{class:'map',id:'rmap'});
   const list=ROUTES.filter(r=>S.filter==='tous'||(S.filter==='favoris'&&S.favs.has(r.id))||(S.filter==='multi'&&r.multi));
   const f=(k,l)=>h('button',{type:'button','aria-pressed':S.filter===k?'true':'false',onclick:()=>{S.filter=k;renderMain()}},l);
   return h('div',null,
+    h('div',{class:'card'},h('a',{href:'https://whiterisk.ch/'+LG+'/conditions',target:'_blank',rel:'noopener',style:'font-weight:600'},CHECK_SLF[LG])),
     h('div',{class:'mapbar'},h('h2',{style:'margin:0;font-size:20px'},t('mapTitle')),
       h('button',{type:'button',class:'chipbtn','aria-pressed':S.slope?'true':'false',onclick:()=>{S.slope=!S.slope;renderMain()}},t('mapSlope'))),
     OV.el,
@@ -951,7 +965,7 @@ function renderAll(){
   const hero=$('hero');
   hero.replaceChildren(S.view==='conditions'?heroConditions():S.view==='itineraires'?heroSimple(t('eyebrowRoutes'),t('routes'),t('routesSub')):S.view==='vent'?heroSimple(t('eyebrowWind'),t('w_title'),t('w_sub')):S.view==='glace'?heroSimple(t('eyebrowIce'),t('ice'),t('iceSub')):heroSimple(t('eyebrowLog'),t('log'),t('logSub')));
   renderMain();
-  const P={conditions:['conditions.jpg','center 30%'],itineraires:['itineraires.jpg','center 22%'],carnet:['carnet.jpg','center 30%'],glace:['2026-12-22-stafel-1.jpg','center 62%'],vent:['conditions.jpg','center 55%']}[S.view];
+  const P={conditions:['conditions.jpg','center 15%'],itineraires:['itineraires.jpg','center 22%'],carnet:['carnet.jpg','center 30%'],glace:['2026-12-22-stafel-1.jpg','center 62%'],vent:['conditions.jpg','center 55%']}[S.view];
   const ph=$('photo');ph.style.backgroundImage='url('+P[0]+')';ph.style.backgroundPosition=P[1];
   document.title=t('title');
   $('foot').textContent=t('foot');

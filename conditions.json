@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-31T14:06:22+01:00",
-  "validTo": "2026-12-31T17:00:00+01:00",
-  "nextBulletin": "2026-12-31T17:00:00+01:00",
+  "updatedAt": "2026-12-31T21:32:31+01:00",
+  "validTo": "2027-01-01T17:00:00+01:00",
+  "nextBulletin": "2027-01-01T08:00:00+01:00",
   "regions": [
     {
       "name": "Zermatt",
-      "level": 2,
-      "sub": "+",
+      "level": 3,
+      "sub": "",
       "problems": [
         {
           "type": "persistent_weak_layers",
@@ -19,12 +19,12 @@
             "NW"
           ],
           "elevation": {
-            "lower": 2400
+            "lower": 2000
           },
           "comment": {
-            "fr": "Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille moyenne. De tels endroits dangereux sont plutôt rares mais difficilement identifiables. En outre des accumulations de neige soufflée en partie fragiles se forment. Un choix prudent des itinéraires est recommandé.",
-            "de": "Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und mittlere Grösse erreichen. Solche Gefahrenstellen sind eher selten aber schwer zu erkennen. Zudem entstehen teils störanfällige Triebschneeansammlungen. Eine vorsichtige Routenwahl ist empfohlen.",
-            "en": "Avalanches can in isolated cases be released in deep layers and reach medium size. Such avalanche prone locations are rather rare but are difficult to recognise. In addition sometimes avalanche prone wind slabs will form. Careful route selection is recommended."
+            "fr": "Des accumulations de neige soufflée se forment avec la neige fraîche et le vent fort à tempétueux. En outre, des avalanches peuvent aussi par endroits être déclenchées dans la neige ancienne et atteindre une taille dangereuse. Des adeptes des sports de neige même seuls peuvent déclencher des avalanches. Des avalanches spontanées sont possibles. Une expérience dans l'évaluation du danger d'avalanche est importante.",
+            "de": "Mit Neuschnee und starkem bis stürmischem Wind entstehen Triebschneeansammlungen. Zudem können stellenweise Lawinen auch im Altschnee ausgelöst werden und gefährlich gross werden. Schon einzelne Schneesportler können Lawinen auslösen. Spontane Lawinen sind möglich. Erfahrung in der Beurteilung der Lawinengefahr ist wichtig.",
+            "en": "As a consequence of new snow and a strong to storm force wind, wind slabs will form. Additionally in some places avalanches can also be released in the old snowpack and reach dangerously large size. Even single snow sport participants can release avalanches. Natural avalanches are possible. Experience in the assessment of avalanche danger is important."
           }
         },
         {
@@ -38,340 +38,340 @@
             "NW"
           ],
           "elevation": {
-            "lower": 2400
+            "lower": 2000
           },
           "comment": {
-            "fr": "Des avalanches peuvent de manière isolée être déclenchées dans les couches profondes du manteau neigeux et atteindre une taille moyenne. De tels endroits dangereux sont plutôt rares mais difficilement identifiables. En outre des accumulations de neige soufflée en partie fragiles se forment. Un choix prudent des itinéraires est recommandé.",
-            "de": "Lawinen können vereinzelt in tiefen Schichten ausgelöst werden und mittlere Grösse erreichen. Solche Gefahrenstellen sind eher selten aber schwer zu erkennen. Zudem entstehen teils störanfällige Triebschneeansammlungen. Eine vorsichtige Routenwahl ist empfohlen.",
-            "en": "Avalanches can in isolated cases be released in deep layers and reach medium size. Such avalanche prone locations are rather rare but are difficult to recognise. In addition sometimes avalanche prone wind slabs will form. Careful route selection is recommended."
+            "fr": "Des accumulations de neige soufflée se forment avec la neige fraîche et le vent fort à tempétueux. En outre, des avalanches peuvent aussi par endroits être déclenchées dans la neige ancienne et atteindre une taille dangereuse. Des adeptes des sports de neige même seuls peuvent déclencher des avalanches. Des avalanches spontanées sont possibles. Une expérience dans l'évaluation du danger d'avalanche est importante.",
+            "de": "Mit Neuschnee und starkem bis stürmischem Wind entstehen Triebschneeansammlungen. Zudem können stellenweise Lawinen auch im Altschnee ausgelöst werden und gefährlich gross werden. Schon einzelne Schneesportler können Lawinen auslösen. Spontane Lawinen sind möglich. Erfahrung in der Beurteilung der Lawinengefahr ist wichtig.",
+            "en": "As a consequence of new snow and a strong to storm force wind, wind slabs will form. Additionally in some places avalanches can also be released in the old snowpack and reach dangerously large size. Even single snow sport participants can release avalanches. Natural avalanches are possible. Experience in the assessment of avalanche danger is important."
           }
         }
       ],
-      "validFrom": "2026-12-31T08:00:00+01:00"
+      "validFrom": "2026-12-31T17:00:00+01:00"
     }
   ],
   "weather": [
     {
       "place": "Village",
       "alt": 1620,
-      "temp": -3,
-      "code": "snow",
-      "windKmh": 7,
+      "temp": -10,
+      "code": "lightsnow",
+      "windKmh": 6,
       "windDir": "N",
       "fc": [
         {
-          "t": "2026-12-31T14:00:00+01:00",
-          "kmh": 7,
-          "dir": 341
-        },
-        {
-          "t": "2026-12-31T15:00:00+01:00",
-          "kmh": 9,
-          "dir": 338
-        },
-        {
-          "t": "2026-12-31T16:00:00+01:00",
-          "kmh": 7,
-          "dir": 325
-        },
-        {
-          "t": "2026-12-31T17:00:00+01:00",
-          "kmh": 4,
-          "dir": 338
-        },
-        {
-          "t": "2026-12-31T18:00:00+01:00",
-          "kmh": 5,
-          "dir": 336
-        },
-        {
-          "t": "2026-12-31T19:00:00+01:00",
-          "kmh": 5,
-          "dir": 335
-        },
-        {
-          "t": "2026-12-31T20:00:00+01:00",
-          "kmh": 6,
-          "dir": 342
-        },
-        {
           "t": "2026-12-31T21:00:00+01:00",
-          "kmh": 7,
-          "dir": 340
-        },
-        {
-          "t": "2026-12-31T22:00:00+01:00",
-          "kmh": 7,
-          "dir": 336
-        },
-        {
-          "t": "2026-12-31T23:00:00+01:00",
           "kmh": 6,
           "dir": 343
         },
         {
-          "t": "2027-01-01T00:00:00+01:00",
+          "t": "2026-12-31T22:00:00+01:00",
           "kmh": 5,
-          "dir": 349
+          "dir": 352
+        },
+        {
+          "t": "2026-12-31T23:00:00+01:00",
+          "kmh": 5,
+          "dir": 354
+        },
+        {
+          "t": "2027-01-01T00:00:00+01:00",
+          "kmh": 6,
+          "dir": 348
         },
         {
           "t": "2027-01-01T01:00:00+01:00",
+          "kmh": 9,
+          "dir": 326
+        },
+        {
+          "t": "2027-01-01T02:00:00+01:00",
+          "kmh": 9,
+          "dir": 328
+        },
+        {
+          "t": "2027-01-01T03:00:00+01:00",
+          "kmh": 8,
+          "dir": 349
+        },
+        {
+          "t": "2027-01-01T04:00:00+01:00",
+          "kmh": 10,
+          "dir": 338
+        },
+        {
+          "t": "2027-01-01T05:00:00+01:00",
+          "kmh": 10,
+          "dir": 338
+        },
+        {
+          "t": "2027-01-01T06:00:00+01:00",
+          "kmh": 8,
+          "dir": 349
+        },
+        {
+          "t": "2027-01-01T07:00:00+01:00",
+          "kmh": 5,
+          "dir": 352
+        },
+        {
+          "t": "2027-01-01T08:00:00+01:00",
           "kmh": 6,
-          "dir": 354
+          "dir": 352
         }
       ]
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -16,
-      "code": "lightsnow",
-      "windKmh": 8,
-      "windDir": "NW",
+      "temp": -24,
+      "code": "fog",
+      "windKmh": 6,
+      "windDir": "N",
       "fc": [
         {
-          "t": "2026-12-31T14:00:00+01:00",
-          "kmh": 8,
-          "dir": 301
-        },
-        {
-          "t": "2026-12-31T15:00:00+01:00",
-          "kmh": 9,
-          "dir": 339
-        },
-        {
-          "t": "2026-12-31T16:00:00+01:00",
-          "kmh": 7,
-          "dir": 317
-        },
-        {
-          "t": "2026-12-31T17:00:00+01:00",
-          "kmh": 4,
-          "dir": 328
-        },
-        {
-          "t": "2026-12-31T18:00:00+01:00",
-          "kmh": 5,
-          "dir": 342
-        },
-        {
-          "t": "2026-12-31T19:00:00+01:00",
-          "kmh": 5,
-          "dir": 352
-        },
-        {
-          "t": "2026-12-31T20:00:00+01:00",
-          "kmh": 6,
-          "dir": 354
-        },
-        {
           "t": "2026-12-31T21:00:00+01:00",
-          "kmh": 7,
-          "dir": 355
-        },
-        {
-          "t": "2026-12-31T22:00:00+01:00",
-          "kmh": 7,
-          "dir": 350
-        },
-        {
-          "t": "2026-12-31T23:00:00+01:00",
           "kmh": 6,
           "dir": 356
         },
         {
-          "t": "2027-01-01T00:00:00+01:00",
+          "t": "2026-12-31T22:00:00+01:00",
           "kmh": 5,
-          "dir": 354
+          "dir": 1
+        },
+        {
+          "t": "2026-12-31T23:00:00+01:00",
+          "kmh": 5,
+          "dir": 3
+        },
+        {
+          "t": "2027-01-01T00:00:00+01:00",
+          "kmh": 6,
+          "dir": 0
         },
         {
           "t": "2027-01-01T01:00:00+01:00",
+          "kmh": 9,
+          "dir": 345
+        },
+        {
+          "t": "2027-01-01T02:00:00+01:00",
+          "kmh": 9,
+          "dir": 333
+        },
+        {
+          "t": "2027-01-01T03:00:00+01:00",
+          "kmh": 8,
+          "dir": 331
+        },
+        {
+          "t": "2027-01-01T04:00:00+01:00",
+          "kmh": 10,
+          "dir": 325
+        },
+        {
+          "t": "2027-01-01T05:00:00+01:00",
+          "kmh": 10,
+          "dir": 323
+        },
+        {
+          "t": "2027-01-01T06:00:00+01:00",
+          "kmh": 8,
+          "dir": 332
+        },
+        {
+          "t": "2027-01-01T07:00:00+01:00",
+          "kmh": 5,
+          "dir": 350
+        },
+        {
+          "t": "2027-01-01T08:00:00+01:00",
           "kmh": 6,
-          "dir": 357
+          "dir": 6
         }
       ]
     }
   ],
   "precip": {
-    "today": 0.4,
-    "tomorrow": 21.5
+    "today": 1.2,
+    "tomorrow": 18.0
   },
   "wind": {
     "source": "MeteoSwiss",
     "unit": "m/s",
-    "fetchedAt": "2026-12-31T14:06:22+01:00",
+    "fetchedAt": "2026-12-31T21:32:31+01:00",
     "stations": [
       {
         "abbr": "ZER",
         "name": "Zermatt",
         "series": [
           {
-            "t": "2026-12-31T10:00:00+01:00",
-            "kmh": 12,
-            "gust": 17,
-            "dir": 39,
-            "temp": -1.7
+            "t": "2026-12-31T17:30:00+01:00",
+            "kmh": 1,
+            "gust": 4,
+            "dir": 348,
+            "temp": -4.5
           },
           {
-            "t": "2026-12-31T10:10:00+01:00",
-            "kmh": 7,
-            "gust": 14,
-            "dir": 42,
-            "temp": -1.5
+            "t": "2026-12-31T17:40:00+01:00",
+            "kmh": 1,
+            "gust": 4,
+            "dir": 239,
+            "temp": -4.2
           },
           {
-            "t": "2026-12-31T10:20:00+01:00",
+            "t": "2026-12-31T17:50:00+01:00",
+            "kmh": 2,
+            "gust": 4,
+            "dir": 225,
+            "temp": -4.4
+          },
+          {
+            "t": "2026-12-31T18:00:00+01:00",
             "kmh": 3,
             "gust": 6,
-            "dir": 49,
-            "temp": -1.1
+            "dir": 4,
+            "temp": -4.9
           },
           {
-            "t": "2026-12-31T10:30:00+01:00",
-            "kmh": 2,
-            "gust": 6,
-            "dir": 191,
-            "temp": -0.5
+            "t": "2026-12-31T18:10:00+01:00",
+            "kmh": 1,
+            "gust": 3,
+            "dir": 226,
+            "temp": -4.8
           },
           {
-            "t": "2026-12-31T10:40:00+01:00",
-            "kmh": 6,
+            "t": "2026-12-31T18:20:00+01:00",
+            "kmh": 4,
+            "gust": 5,
+            "dir": 255,
+            "temp": -4.1
+          },
+          {
+            "t": "2026-12-31T18:30:00+01:00",
+            "kmh": 4,
             "gust": 9,
-            "dir": 207,
-            "temp": -0.6
+            "dir": 219,
+            "temp": -4.0
           },
           {
-            "t": "2026-12-31T10:50:00+01:00",
+            "t": "2026-12-31T18:40:00+01:00",
+            "kmh": 5,
+            "gust": 9,
+            "dir": 199,
+            "temp": -4.3
+          },
+          {
+            "t": "2026-12-31T18:50:00+01:00",
             "kmh": 4,
             "gust": 8,
-            "dir": 195,
-            "temp": -0.5
+            "dir": 269,
+            "temp": -3.9
           },
           {
-            "t": "2026-12-31T11:00:00+01:00",
-            "kmh": 8,
-            "gust": 11,
-            "dir": 189,
-            "temp": 0.0
-          },
-          {
-            "t": "2026-12-31T11:10:00+01:00",
-            "kmh": 6,
-            "gust": 11,
-            "dir": 199,
-            "temp": 0.6
-          },
-          {
-            "t": "2026-12-31T11:20:00+01:00",
-            "kmh": 6,
-            "gust": 9,
-            "dir": 188,
-            "temp": 1.0
-          },
-          {
-            "t": "2026-12-31T11:30:00+01:00",
-            "kmh": 5,
-            "gust": 9,
-            "dir": 224,
-            "temp": 1.0
-          },
-          {
-            "t": "2026-12-31T11:40:00+01:00",
-            "kmh": 6,
-            "gust": 9,
-            "dir": 182,
-            "temp": 1.3
-          },
-          {
-            "t": "2026-12-31T11:50:00+01:00",
-            "kmh": 5,
-            "gust": 11,
-            "dir": 215,
-            "temp": 2.0
-          },
-          {
-            "t": "2026-12-31T12:00:00+01:00",
+            "t": "2026-12-31T19:00:00+01:00",
             "kmh": 4,
-            "gust": 9,
-            "dir": 159,
-            "temp": 2.4
+            "gust": 10,
+            "dir": 221,
+            "temp": -4.0
           },
           {
-            "t": "2026-12-31T12:10:00+01:00",
-            "kmh": 15,
-            "gust": 27,
-            "dir": 45,
-            "temp": -0.7
+            "t": "2026-12-31T19:10:00+01:00",
+            "kmh": 2,
+            "gust": 4,
+            "dir": 273,
+            "temp": -4.4
           },
           {
-            "t": "2026-12-31T12:20:00+01:00",
-            "kmh": 13,
-            "gust": 26,
-            "dir": 37,
-            "temp": -0.9
+            "t": "2026-12-31T19:20:00+01:00",
+            "kmh": 5,
+            "gust": 10,
+            "dir": 12,
+            "temp": -4.5
           },
           {
-            "t": "2026-12-31T12:30:00+01:00",
-            "kmh": 11,
-            "gust": 22,
-            "dir": 48,
-            "temp": -1.0
+            "t": "2026-12-31T19:30:00+01:00",
+            "kmh": 5,
+            "gust": 12,
+            "dir": 8,
+            "temp": -3.8
           },
           {
-            "t": "2026-12-31T12:40:00+01:00",
-            "kmh": 12,
-            "gust": 18,
-            "dir": 47,
-            "temp": -1.1
-          },
-          {
-            "t": "2026-12-31T12:50:00+01:00",
-            "kmh": 13,
-            "gust": 18,
-            "dir": 40,
-            "temp": -1.1
-          },
-          {
-            "t": "2026-12-31T13:00:00+01:00",
-            "kmh": 10,
-            "gust": 14,
-            "dir": 44,
-            "temp": -1.0
-          },
-          {
-            "t": "2026-12-31T13:10:00+01:00",
-            "kmh": 9,
-            "gust": 16,
-            "dir": 44,
-            "temp": -1.2
-          },
-          {
-            "t": "2026-12-31T13:20:00+01:00",
-            "kmh": 3,
-            "gust": 7,
-            "dir": 30,
-            "temp": -1.5
-          },
-          {
-            "t": "2026-12-31T13:30:00+01:00",
+            "t": "2026-12-31T19:40:00+01:00",
             "kmh": 3,
             "gust": 6,
-            "dir": 240,
-            "temp": -1.9
+            "dir": 221,
+            "temp": -4.0
           },
           {
-            "t": "2026-12-31T13:40:00+01:00",
+            "t": "2026-12-31T19:50:00+01:00",
+            "kmh": 2,
+            "gust": 6,
+            "dir": 238,
+            "temp": -3.7
+          },
+          {
+            "t": "2026-12-31T20:00:00+01:00",
             "kmh": 3,
             "gust": 10,
-            "dir": 41,
-            "temp": -1.8
+            "dir": 22,
+            "temp": -4.6
           },
           {
-            "t": "2026-12-31T13:50:00+01:00",
-            "kmh": 11,
-            "gust": 20,
-            "dir": 36,
-            "temp": -2.0
+            "t": "2026-12-31T20:10:00+01:00",
+            "kmh": 4,
+            "gust": 7,
+            "dir": 16,
+            "temp": -4.6
+          },
+          {
+            "t": "2026-12-31T20:20:00+01:00",
+            "kmh": 4,
+            "gust": 8,
+            "dir": 14,
+            "temp": -4.5
+          },
+          {
+            "t": "2026-12-31T20:30:00+01:00",
+            "kmh": 3,
+            "gust": 8,
+            "dir": 40,
+            "temp": -4.5
+          },
+          {
+            "t": "2026-12-31T20:40:00+01:00",
+            "kmh": 4,
+            "gust": 9,
+            "dir": 235,
+            "temp": -4.3
+          },
+          {
+            "t": "2026-12-31T20:50:00+01:00",
+            "kmh": 3,
+            "gust": 10,
+            "dir": 288,
+            "temp": -4.5
+          },
+          {
+            "t": "2026-12-31T21:00:00+01:00",
+            "kmh": 4,
+            "gust": 6,
+            "dir": 15,
+            "temp": -4.6
+          },
+          {
+            "t": "2026-12-31T21:10:00+01:00",
+            "kmh": 4,
+            "gust": 11,
+            "dir": 41,
+            "temp": -4.5
+          },
+          {
+            "t": "2026-12-31T21:20:00+01:00",
+            "kmh": 3,
+            "gust": 10,
+            "dir": 37,
+            "temp": -4.4
           }
         ],
         "alt": 1638
@@ -381,172 +381,172 @@
         "name": "Gornergrat",
         "series": [
           {
-            "t": "2026-12-31T10:00:00+01:00",
-            "kmh": 37,
-            "gust": 74,
-            "dir": 180,
-            "temp": -9.2
-          },
-          {
-            "t": "2026-12-31T10:10:00+01:00",
+            "t": "2026-12-31T17:30:00+01:00",
             "kmh": 30,
-            "gust": 63,
-            "dir": 182,
-            "temp": -9.0
-          },
-          {
-            "t": "2026-12-31T10:20:00+01:00",
-            "kmh": 28,
-            "gust": 52,
-            "dir": 172,
-            "temp": -9.1
-          },
-          {
-            "t": "2026-12-31T10:30:00+01:00",
-            "kmh": 31,
             "gust": 55,
-            "dir": 171,
-            "temp": -9.0
+            "dir": 267,
+            "temp": -14.3
           },
           {
-            "t": "2026-12-31T10:40:00+01:00",
-            "kmh": 27,
-            "gust": 63,
-            "dir": 176,
-            "temp": -9.4
+            "t": "2026-12-31T17:40:00+01:00",
+            "kmh": 33,
+            "gust": 56,
+            "dir": 267,
+            "temp": -13.9
           },
           {
-            "t": "2026-12-31T10:50:00+01:00",
-            "kmh": 26,
-            "gust": 48,
-            "dir": 180,
-            "temp": -9.5
-          },
-          {
-            "t": "2026-12-31T11:00:00+01:00",
-            "kmh": 32,
-            "gust": 63,
-            "dir": 174,
-            "temp": -9.6
-          },
-          {
-            "t": "2026-12-31T11:10:00+01:00",
-            "kmh": 27,
-            "gust": 67,
-            "dir": 174,
-            "temp": -9.5
-          },
-          {
-            "t": "2026-12-31T11:20:00+01:00",
-            "kmh": 26,
-            "gust": 58,
-            "dir": 175,
-            "temp": -9.6
-          },
-          {
-            "t": "2026-12-31T11:30:00+01:00",
-            "kmh": 18,
-            "gust": 47,
-            "dir": 178,
-            "temp": -9.4
-          },
-          {
-            "t": "2026-12-31T11:40:00+01:00",
-            "kmh": 17,
-            "gust": 31,
-            "dir": 175,
-            "temp": -9.8
-          },
-          {
-            "t": "2026-12-31T11:50:00+01:00",
-            "kmh": 18,
-            "gust": 31,
-            "dir": 161,
-            "temp": -9.5
-          },
-          {
-            "t": "2026-12-31T12:00:00+01:00",
-            "kmh": 13,
-            "gust": 26,
-            "dir": 171,
-            "temp": -9.7
-          },
-          {
-            "t": "2026-12-31T12:10:00+01:00",
-            "kmh": 10,
-            "gust": 27,
-            "dir": 175,
-            "temp": -10.2
-          },
-          {
-            "t": "2026-12-31T12:20:00+01:00",
-            "kmh": 12,
-            "gust": 30,
-            "dir": 175,
-            "temp": -10.2
-          },
-          {
-            "t": "2026-12-31T12:30:00+01:00",
-            "kmh": 13,
-            "gust": 30,
-            "dir": 191,
-            "temp": -10.6
-          },
-          {
-            "t": "2026-12-31T12:40:00+01:00",
-            "kmh": 13,
-            "gust": 34,
-            "dir": 202,
-            "temp": -10.4
-          },
-          {
-            "t": "2026-12-31T12:50:00+01:00",
-            "kmh": 12,
-            "gust": 38,
-            "dir": 220,
-            "temp": -11.4
-          },
-          {
-            "t": "2026-12-31T13:00:00+01:00",
-            "kmh": 15,
-            "gust": 35,
-            "dir": 227,
-            "temp": -10.7
-          },
-          {
-            "t": "2026-12-31T13:10:00+01:00",
-            "kmh": 19,
-            "gust": 25,
-            "dir": 314,
-            "temp": -11.6
-          },
-          {
-            "t": "2026-12-31T13:20:00+01:00",
-            "kmh": 15,
-            "gust": 23,
+            "t": "2026-12-31T17:50:00+01:00",
+            "kmh": 37,
+            "gust": 51,
             "dir": 285,
-            "temp": -11.2
+            "temp": -14.0
           },
           {
-            "t": "2026-12-31T13:30:00+01:00",
-            "kmh": 22,
+            "t": "2026-12-31T18:00:00+01:00",
+            "kmh": 41,
+            "gust": 59,
+            "dir": 295,
+            "temp": -14.0
+          },
+          {
+            "t": "2026-12-31T18:10:00+01:00",
+            "kmh": 47,
+            "gust": 67,
+            "dir": 294,
+            "temp": -14.2
+          },
+          {
+            "t": "2026-12-31T18:20:00+01:00",
+            "kmh": 37,
+            "gust": 51,
+            "dir": 303,
+            "temp": -14.4
+          },
+          {
+            "t": "2026-12-31T18:30:00+01:00",
+            "kmh": 41,
+            "gust": 56,
+            "dir": 296,
+            "temp": -14.5
+          },
+          {
+            "t": "2026-12-31T18:40:00+01:00",
+            "kmh": 40,
+            "gust": 56,
+            "dir": 296,
+            "temp": -14.5
+          },
+          {
+            "t": "2026-12-31T18:50:00+01:00",
+            "kmh": 41,
+            "gust": 68,
+            "dir": 289,
+            "temp": -14.0
+          },
+          {
+            "t": "2026-12-31T19:00:00+01:00",
+            "kmh": 36,
+            "gust": 58,
+            "dir": 296,
+            "temp": -14.4
+          },
+          {
+            "t": "2026-12-31T19:10:00+01:00",
+            "kmh": 28,
+            "gust": 46,
+            "dir": 284,
+            "temp": -14.5
+          },
+          {
+            "t": "2026-12-31T19:20:00+01:00",
+            "kmh": 23,
             "gust": 36,
-            "dir": 270,
-            "temp": -11.0
+            "dir": 273,
+            "temp": -14.1
           },
           {
-            "t": "2026-12-31T13:40:00+01:00",
-            "kmh": 34,
-            "gust": 49,
-            "dir": 292,
-            "temp": -11.1
-          },
-          {
-            "t": "2026-12-31T13:50:00+01:00",
-            "kmh": 29,
+            "t": "2026-12-31T19:30:00+01:00",
+            "kmh": 26,
             "gust": 39,
-            "dir": 302,
-            "temp": -11.2
+            "dir": 285,
+            "temp": -14.3
+          },
+          {
+            "t": "2026-12-31T19:40:00+01:00",
+            "kmh": 34,
+            "gust": 52,
+            "dir": 278,
+            "temp": -13.8
+          },
+          {
+            "t": "2026-12-31T19:50:00+01:00",
+            "kmh": 24,
+            "gust": 43,
+            "dir": 274,
+            "temp": -14.1
+          },
+          {
+            "t": "2026-12-31T20:00:00+01:00",
+            "kmh": 22,
+            "gust": 39,
+            "dir": 267,
+            "temp": -14.0
+          },
+          {
+            "t": "2026-12-31T20:10:00+01:00",
+            "kmh": 18,
+            "gust": 32,
+            "dir": 286,
+            "temp": -14.1
+          },
+          {
+            "t": "2026-12-31T20:20:00+01:00",
+            "kmh": 19,
+            "gust": 33,
+            "dir": 274,
+            "temp": -13.8
+          },
+          {
+            "t": "2026-12-31T20:30:00+01:00",
+            "kmh": 19,
+            "gust": 40,
+            "dir": 262,
+            "temp": -14.0
+          },
+          {
+            "t": "2026-12-31T20:40:00+01:00",
+            "kmh": 20,
+            "gust": 45,
+            "dir": 258,
+            "temp": -14.0
+          },
+          {
+            "t": "2026-12-31T20:50:00+01:00",
+            "kmh": 18,
+            "gust": 46,
+            "dir": 260,
+            "temp": -13.9
+          },
+          {
+            "t": "2026-12-31T21:00:00+01:00",
+            "kmh": 21,
+            "gust": 36,
+            "dir": 293,
+            "temp": -14.1
+          },
+          {
+            "t": "2026-12-31T21:10:00+01:00",
+            "kmh": 20,
+            "gust": 37,
+            "dir": 286,
+            "temp": -13.9
+          },
+          {
+            "t": "2026-12-31T21:20:00+01:00",
+            "kmh": 21,
+            "gust": 39,
+            "dir": 265,
+            "temp": -13.8
           }
         ],
         "alt": 3129

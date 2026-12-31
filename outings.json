@@ -36,11 +36,11 @@
       "en": "15.5 km loop, start and finish at about 1,650 m, high point at 2,220 m. 709 m of descent recorded."
     },
     "photos": [
-      "2026-12-20-1.jpg",
-      "2026-12-20-2.jpg",
-      "2026-12-20-3.jpg",
-      "2026-12-20-4.jpg",
-      "2026-12-20-5.jpg"
+      "photos/2026-12-20-1.jpg",
+      "photos/2026-12-20-2.jpg",
+      "photos/2026-12-20-3.jpg",
+      "photos/2026-12-20-4.jpg",
+      "photos/2026-12-20-5.jpg"
     ],
     "track": "track-2026-12-20.json"
   }

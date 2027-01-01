@@ -403,10 +403,22 @@ def fetch_wind():
                      "stations": stations}}
 
 
+def probe_holfuy():
+    """Essai temporaire : enregistre la réponse brute de l'API Holfuy pour en connaître le format."""
+    out = {}
+    for key, url in (("doc", "https://api.holfuy.com/?s=1639,1287&info"),
+                     ("live", "https://api.holfuy.com/live/?s=1639,1287&m=JSON&su=km/h&tu=C")):
+        try:
+            out[key] = get_text(url)[:1500]
+        except Exception as e:
+            out[key] = f"erreur : {e}"
+    return {"holfuyProbe": out}
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     ok = False
-    for name, fn in (("SLF", fetch_avalanche), ("MET Norway", fetch_weather), ("MeteoSwiss vent", fetch_wind)):
+    for name, fn in (("SLF", fetch_avalanche), ("MET Norway", fetch_weather), ("MeteoSwiss vent", fetch_wind), ("Holfuy essai", probe_holfuy)):
         try:
             data.update(fn())
             ok = True

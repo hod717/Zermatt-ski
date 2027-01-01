@@ -686,6 +686,15 @@ function windCard(st){
       h('dl',{class:'wfacts'},rows.map(r=>[h('dt',null,r[0]),h('dd',null,r[1])]))),
     bars?h('div',null,h('div',{class:'nh'},t('w_last')),svgEl(bars)):null);
 }
+/* balises affichées directement (widget officiel Holfuy) */
+const WLIVE=[['w_b2','1639'],['w_b4','1287']];
+function beaconCard(b){
+  const lang=['fr','de','en'].includes(LG)?LG:'en';
+  return h('article',{class:'wcard'},
+    h('div',{class:'whead'},h('div',null,h('h3',null,t(b[0])),h('div',{class:'muted small'},'Holfuy · Zermatt Flight Club'))),
+    h('iframe',{src:'https://widget.holfuy.com/?station='+b[1]+'&su=km/h&t=C&lang='+lang+'&mode=detailed',title:t(b[0]),loading:'lazy',
+      style:'width:100%;height:320px;border:0;background:#fff;border-radius:8px'}));
+}
 function fcCell(p){
   const col=wcol(p.kmh);
   const ar='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g transform="rotate('+((p.dir+180)%360)+' 12 12)"><path d="M12 3 L18 15 L12 12 L6 15 Z" fill="currentColor"/></g></svg>';
@@ -707,6 +716,7 @@ function mainWind(){
     cards.length?h('div',{class:'wgrid'},cards):h('div',{class:'card'},h('p',{class:'muted small',style:'margin:0 0 8px'},t('w_none')),
       h('a',{href:'https://www.meteoswiss.admin.ch/weather/measurement-values-and-satellite-images/measurement-values-at-meteorological-stations.html',target:'_blank',rel:'noopener'},t('w_noneLink'))),
     cards.length?h('p',{class:'muted small',style:'margin:10px 2px 0'},t('w_from_hint')):null,
+    h('div',{class:'wgrid',style:'margin-top:14px'},WLIVE.map(beaconCard)),
     windLegend(),
     fcs.length?h('div',{style:'margin-top:26px'},h('h2',null,t('w_fc')),
       fcs.map(x=>h('div',{class:'card'},h('h3',{style:'font-size:18px;margin-bottom:10px'},place(x.place)+' ',h('span',{class:'muted small'},num(x.alt)+' m')),

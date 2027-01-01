@@ -557,7 +557,7 @@ Object.assign(I18N.fr,{
  w_open:'Voir en direct',w_mp:'Vue d’ensemble Matterhorn Paradise',
  w_none:'Aucune mesure disponible pour le moment.',w_noneLink:'Voir les mesures MeteoSwiss',
  w_from_hint:'Le triangle indique d’où vient le vent.',
- w_src:'Source des mesures : MeteoSwiss (données ouvertes). Prévision : MET Norway. Balises : Holfuy / Zermatt Flight Club.',
+ w_src:'Source des mesures : MeteoSwiss (données ouvertes) ; Rothorn et Klein Matterhorn : © Holfuy / Zermatt Flight Club. Prévision : MET Norway.',
  w_disc:'Informations indicatives. Le vent change vite et varie beaucoup d’un endroit à l’autre en montagne : la décision de partir ou de voler reste la tienne.',
  w_b1:'Riffelberg · décollage',w_b2:'Rothorn Sud',w_b3:'Atterrissage',w_b4:'Petit Cervin'});
 Object.assign(I18N.de,{
@@ -571,7 +571,7 @@ Object.assign(I18N.de,{
  w_open:'Live ansehen',w_mp:'Übersicht Matterhorn Paradise',
  w_none:'Im Moment ist keine Messung verfügbar.',w_noneLink:'MeteoSchweiz-Messwerte ansehen',
  w_from_hint:'Das Dreieck zeigt, woher der Wind kommt.',
- w_src:'Quelle der Messungen: MeteoSchweiz (Open Data). Vorhersage: MET Norwegen. Stationen: Holfuy / Zermatt Flight Club.',
+ w_src:'Quelle der Messungen: MeteoSchweiz (Open Data); Rothorn und Klein Matterhorn: © Holfuy / Zermatt Flight Club. Vorhersage: MET Norwegen.',
  w_disc:'Richtwerte. Der Wind ändert sich schnell und variiert in den Bergen stark von Ort zu Ort: Die Entscheidung zu starten oder zu fliegen liegt bei dir.',
  w_b1:'Riffelberg · Startplatz',w_b2:'Rothorn Süd',w_b3:'Landeplatz',w_b4:'Klein Matterhorn'});
 Object.assign(I18N.en,{
@@ -585,7 +585,7 @@ Object.assign(I18N.en,{
  w_open:'See live',w_mp:'Matterhorn Paradise overview',
  w_none:'No reading available right now.',w_noneLink:'See MeteoSwiss readings',
  w_from_hint:'The triangle shows where the wind comes from.',
- w_src:'Source of the readings: MeteoSwiss (open data). Forecast: MET Norway. Stations: Holfuy / Zermatt Flight Club.',
+ w_src:'Source of the readings: MeteoSwiss (open data); Rothorn and Klein Matterhorn: © Holfuy / Zermatt Flight Club. Forecast: MET Norway.',
  w_disc:'Indicative information. Wind changes quickly and varies a lot from place to place in the mountains: the decision to head out or fly is yours.',
  w_b1:'Riffelberg · take-off',w_b2:'Rothorn South',w_b3:'Landing',w_b4:'Klein Matterhorn'});
 
@@ -622,7 +622,19 @@ function stationSeries(st){
   if(b.length&&(!a.length||b[b.length-1].t>=a[a.length-1].t))return b;
   return a;
 }
+/* Rothorn et Klein Matterhorn : dernière mesure Holfuy ajoutée à l'historique enregistré */
+async function liveHolfuy(id){
+  const r=await fetch('https://api.holfuy.com/?s='+id+'&info',{cache:'no-store'});
+  if(!r.ok)throw new Error('http '+r.status);
+  const d=((await r.json()).data||[])[0],t=d&&Date.parse(d.dateTime);
+  if(!t)return[];
+  const w=d.wind||{},n=v=>v==null?null:Math.round(v);
+  const st=((S.cond.wind||{}).stations||[]).find(x=>x.abbr==='H'+id);
+  const old=st?staticSeries(st).filter(p=>p.t<t):[];
+  return old.concat({t,kmh:n(w.speed),gust:n(w.gust),dir:n(w.direction),temp:d.temperature??null}).slice(-24);
+}
 async function liveStation(abbr,unit){
+  if(abbr[0]==='H')return liveHolfuy(abbr.slice(1));
   const a=abbr.toLowerCase();
   const r=await fetch(WBASE+a+'/ogd-smn_'+a+'_t_now.csv',{cache:'no-store'});
   if(!r.ok)throw new Error('http '+r.status);
@@ -686,15 +698,6 @@ function windCard(st){
       h('dl',{class:'wfacts'},rows.map(r=>[h('dt',null,r[0]),h('dd',null,r[1])]))),
     bars?h('div',null,h('div',{class:'nh'},t('w_last')),svgEl(bars)):null);
 }
-/* balises affichées directement (widget officiel Holfuy) */
-const WLIVE=[['w_b2','1639'],['w_b4','1287']];
-function beaconCard(b){
-  const lang=['fr','de','en'].includes(LG)?LG:'en';
-  return h('article',{class:'wcard'},
-    h('div',{class:'whead'},h('div',null,h('h3',null,t(b[0])),h('div',{class:'muted small'},'Holfuy · Zermatt Flight Club'))),
-    h('iframe',{src:'https://widget.holfuy.com/?station='+b[1]+'&su=km/h&t=C&lang='+lang+'&mode=detailed',title:t(b[0]),loading:'lazy',
-      style:'width:100%;height:320px;border:0;background:#fff;border-radius:8px'}));
-}
 function fcCell(p){
   const col=wcol(p.kmh);
   const ar='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g transform="rotate('+((p.dir+180)%360)+' 12 12)"><path d="M12 3 L18 15 L12 12 L6 15 Z" fill="currentColor"/></g></svg>';
@@ -716,7 +719,6 @@ function mainWind(){
     cards.length?h('div',{class:'wgrid'},cards):h('div',{class:'card'},h('p',{class:'muted small',style:'margin:0 0 8px'},t('w_none')),
       h('a',{href:'https://www.meteoswiss.admin.ch/weather/measurement-values-and-satellite-images/measurement-values-at-meteorological-stations.html',target:'_blank',rel:'noopener'},t('w_noneLink'))),
     cards.length?h('p',{class:'muted small',style:'margin:10px 2px 0'},t('w_from_hint')):null,
-    h('div',{class:'wgrid',style:'margin-top:14px'},WLIVE.map(beaconCard)),
     windLegend(),
     fcs.length?h('div',{style:'margin-top:26px'},h('h2',null,t('w_fc')),
       fcs.map(x=>h('div',{class:'card'},h('h3',{style:'font-size:18px;margin-bottom:10px'},place(x.place)+' ',h('span',{class:'muted small'},num(x.alt)+' m')),

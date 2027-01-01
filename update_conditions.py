@@ -36,6 +36,7 @@ WIND_BASE = os.environ.get("WIND_BASE", "https://data.geo.admin.ch").rstrip("/")
 WIND_COLL = "ch.meteoschweiz.ogd-smn"
 WIND_STATIONS = [("ZER", "Zermatt"), ("GOR", "Gornergrat")]  # abréviation MeteoSwiss, nom affiché
 WIND_IDS = {"speed": "fkl010z0", "gust": "fkl010z1", "dir": "dkl010z0", "temp": "tre200s0"}
+HOLFUY_STATIONS = [(1639, "Rothorn"), (1287, "Klein Matterhorn")]  # balises du Zermatt Flight Club
 WIND_KEEP = 24  # dernières mesures de 10 min conservées (4 h)
 
 LEVELS = {"low": 1, "moderate": 2, "considerable": 3, "high": 4, "very_high": 5}
@@ -352,6 +353,39 @@ def station_rows(abbr):
     raise last or ValueError("aucune ligne")
 
 
+def holfuy_stations(old):
+    """Rothorn et Klein Matterhorn (API publique Holfuy) ; l'historique s'accumule d'un passage à l'autre."""
+    data = []
+    try:
+        ids = ",".join(str(i) for i, _ in HOLFUY_STATIONS)
+        data = get_json(f"https://api.holfuy.com/?s={ids}&info").get("data", [])
+    except Exception as e:
+        print(f"Holfuy : {e}", file=sys.stderr)
+    out = []
+    for sid, label in HOLFUY_STATIONS:
+        abbr = f"H{sid}"
+        merged = {dt.datetime.fromisoformat(p["t"]): p for p in old.get(abbr, []) if p.get("t")}
+        alt = None
+        for d in data:
+            if d.get("stationId") != sid or not d.get("dateTime"):
+                continue
+            alt = d.get("altitude")
+            t = dt.datetime.fromisoformat(d["dateTime"])
+            wind = d.get("wind", {})
+            pt = {"t": t.astimezone(TZ).isoformat(timespec="seconds")}
+            for key, val in (("kmh", wind.get("speed")), ("gust", wind.get("gust")),
+                             ("dir", wind.get("direction")), ("temp", d.get("temperature"))):
+                if val is not None:
+                    pt[key] = val if key == "temp" else round(val)
+            merged[t] = pt
+        series = [merged[k] for k in sorted(merged)][-WIND_KEEP:]
+        if series:
+            st = {"abbr": abbr, "name": label, "series": series}
+            st["alt"] = alt or {1639: 3040, 1287: 3800}[sid]
+            out.append(st)
+    return out
+
+
 def fetch_wind():
     unit = wind_unit()
     k = 3.6 if unit == "m/s" else 1.0
@@ -395,6 +429,7 @@ def fetch_wind():
             if meta.get(abbr, {}).get("alt"):
                 st["alt"] = meta[abbr]["alt"]
             stations.append(st)
+    stations += holfuy_stations(old)
     if not stations:
         raise ValueError("aucune station de vent lisible")
     print(f"MeteoSwiss vent ok ({len(stations)} stations, unité {unit})")
@@ -403,22 +438,10 @@ def fetch_wind():
                      "stations": stations}}
 
 
-def probe_holfuy():
-    """Essai temporaire : enregistre la réponse brute de l'API Holfuy pour en connaître le format."""
-    out = {}
-    for key, url in (("doc", "https://api.holfuy.com/?s=1639,1287&info"),
-                     ("live", "https://api.holfuy.com/live/?s=1639,1287&m=JSON&su=km/h&tu=C")):
-        try:
-            out[key] = get_text(url)[:1500]
-        except Exception as e:
-            out[key] = f"erreur : {e}"
-    return {"holfuyProbe": out}
-
-
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     ok = False
-    for name, fn in (("SLF", fetch_avalanche), ("MET Norway", fetch_weather), ("MeteoSwiss vent", fetch_wind), ("Holfuy essai", probe_holfuy)):
+    for name, fn in (("SLF", fetch_avalanche), ("MET Norway", fetch_weather), ("MeteoSwiss vent", fetch_wind)):
         try:
             data.update(fn())
             ok = True
@@ -426,6 +449,7 @@ def main():
             print(f"{name} : échec, anciennes valeurs conservées ({e})", file=sys.stderr)
     if not ok:
         return 1
+    data.pop("holfuyProbe", None)
     data["updatedAt"] = dt.datetime.now(TZ).isoformat(timespec="seconds")
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:30:12+01:00",
+  "updatedAt": "2027-01-01T13:32:03+01:00",
   "validTo": "2027-01-01T17:00:00+01:00",
   "nextBulletin": "2027-01-01T17:00:00+01:00",
   "regions": [
@@ -199,7 +199,7 @@
   "wind": {
     "source": "MeteoSwiss",
     "unit": "m/s",
-    "fetchedAt": "2027-01-01T13:30:10+01:00",
+    "fetchedAt": "2027-01-01T13:32:03+01:00",
     "stations": [
       {
         "abbr": "ZER",
@@ -550,11 +550,35 @@
           }
         ],
         "alt": 3129
+      },
+      {
+        "abbr": "H1639",
+        "name": "Rothorn",
+        "series": [
+          {
+            "t": "2027-01-01T13:30:00+01:00",
+            "kmh": 41,
+            "gust": 70,
+            "dir": 209,
+            "temp": -11.2
+          }
+        ],
+        "alt": 3040
+      },
+      {
+        "abbr": "H1287",
+        "name": "Klein Matterhorn",
+        "series": [
+          {
+            "t": "2027-01-01T13:30:00+01:00",
+            "kmh": 51,
+            "gust": 81,
+            "dir": 182,
+            "temp": -16.7
+          }
+        ],
+        "alt": 3800
       }
     ]
-  },
-  "holfuyProbe": {
-    "doc": " {\"meta\":{\"license\":\"https://api.holfuy.com/#license\",\"attribution\":\"(c) Data: Holfuy (https://holfuy.com/)\"},\"units\":{\"wind\":{\"speed\":\"km/h\",\"direction\":\"degrees\"},\"temperature\":\"C\",\"humidity\":\"%\",\"altitude\":\"m\"},\"data\":[{\"stationId\":1639,\"stationName\":\"ZFC: Rothorn South\",\"location\":{\"latitude\":46.02067,\"longitude\":7.79973},\"altitude\":3040,\"dateTime\":\"2027-01-01T12:30:00+00:00\",\"wind\":{\"speed\":41,\"gust\":70,\"speedMin\":23,\"direction\":209},\"temperature\":-11.2},{\"stationId\":1287,\"stationName\":\"ZFC: Kl. Matterhorn\",\"location\":{\"latitude\":45.93336,\"longitude\":7.7316},\"altitude\":3800,\"dateTime\":\"2027-01-01T12:30:00+00:00\",\"wind\":{\"speed\":51,\"gust\":81,\"speedMin\":37,\"direction\":182},\"temperature\":-16.7,\"humidity\":98.6}]}",
-    "live": " {\"measurements\":[{\"stationId\":1639,\"error\":\"Sorry, you don't have access for this station.\",\"errorCode\":\"no_access\"},{\"stationId\":1287,\"error\":\"Sorry, you don't have access for this station.\",\"errorCode\":\"no_access\"}]}"
   }
 }

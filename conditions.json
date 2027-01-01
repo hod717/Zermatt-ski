@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-01T13:32:03+01:00",
-  "validTo": "2027-01-01T17:00:00+01:00",
-  "nextBulletin": "2027-01-01T17:00:00+01:00",
+  "updatedAt": "2027-01-01T21:22:25+01:00",
+  "validTo": "2027-01-02T17:00:00+01:00",
+  "nextBulletin": "2027-01-02T08:00:00+01:00",
   "regions": [
     {
       "name": "Zermatt",
       "level": 3,
-      "sub": "",
+      "sub": "+",
       "problems": [
         {
           "type": "persistent_weak_layers",
@@ -15,363 +15,367 @@
             "NE",
             "E",
             "SE",
+            "S",
+            "SW",
             "W",
             "NW"
           ],
           "elevation": {
-            "lower": 2000
+            "lower": 2200
           },
           "comment": {
-            "fr": "Des accumulations de neige soufflée se forment avec la neige fraîche et le vent fort à tempétueux. En outre, des avalanches peuvent aussi par endroits être déclenchées dans la neige ancienne et atteindre une taille dangereuse. Des adeptes des sports de neige même seuls peuvent déclencher des avalanches. Des avalanches spontanées sont possibles. Une expérience dans l'évaluation du danger d'avalanche est importante.",
-            "de": "Mit Neuschnee und starkem bis stürmischem Wind entstehen Triebschneeansammlungen. Zudem können stellenweise Lawinen auch im Altschnee ausgelöst werden und gefährlich gross werden. Schon einzelne Schneesportler können Lawinen auslösen. Spontane Lawinen sind möglich. Erfahrung in der Beurteilung der Lawinengefahr ist wichtig.",
-            "en": "As a consequence of new snow and a strong to storm force wind, wind slabs will form. Additionally in some places avalanches can also be released in the old snowpack and reach dangerously large size. Even single snow sport participants can release avalanches. Natural avalanches are possible. Experience in the assessment of avalanche danger is important."
+            "fr": "En général des accumulations de neige soufflée étendues se forment avec la neige fraîche et le vent d'ouest fort à tempétueux. Des avalanches peuvent aussi par endroits être déclenchées aussi dans la neige ancienne. Des adeptes des sports de neige même seuls peuvent très facilement déclencher des avalanches. Des avalanches spontanées de moyenne et rarement grande taille sont à attendre. Une grande expérience dans l'évaluation du danger d'avalanche est nécessaire.",
+            "de": "Mit Neuschnee und starkem bis stürmischem Westwind entstehen verbreitet umfangreiche Triebschneeansammlungen. Zudem können stellenweise Lawinen auch im Altschnee ausgelöst werden. Schon einzelne Schneesportler können sehr leicht Lawinen auslösen. Mittlere und vereinzelt grosse spontane Lawinen sind zu erwarten. Viel Erfahrung in der Beurteilung der Lawinengefahr ist nötig.",
+            "en": "As a consequence of new snow and a strong to storm force westerly wind, extensive wind slabs will form over a wide area. Avalanches can additionally in some places be released in the old snowpack also. Even single snow sport participants can release avalanches very easily. Medium-sized and, in isolated cases, large natural avalanches are to be expected. Extensive experience in the assessment of avalanche danger is required."
           }
         },
         {
-          "type": "wind_slab",
+          "type": "new_snow",
           "aspects": [
             "N",
             "NE",
             "E",
             "SE",
+            "S",
+            "SW",
             "W",
             "NW"
           ],
           "elevation": {
-            "lower": 2000
+            "lower": 2200
           },
           "comment": {
-            "fr": "Des accumulations de neige soufflée se forment avec la neige fraîche et le vent fort à tempétueux. En outre, des avalanches peuvent aussi par endroits être déclenchées dans la neige ancienne et atteindre une taille dangereuse. Des adeptes des sports de neige même seuls peuvent déclencher des avalanches. Des avalanches spontanées sont possibles. Une expérience dans l'évaluation du danger d'avalanche est importante.",
-            "de": "Mit Neuschnee und starkem bis stürmischem Wind entstehen Triebschneeansammlungen. Zudem können stellenweise Lawinen auch im Altschnee ausgelöst werden und gefährlich gross werden. Schon einzelne Schneesportler können Lawinen auslösen. Spontane Lawinen sind möglich. Erfahrung in der Beurteilung der Lawinengefahr ist wichtig.",
-            "en": "As a consequence of new snow and a strong to storm force wind, wind slabs will form. Additionally in some places avalanches can also be released in the old snowpack and reach dangerously large size. Even single snow sport participants can release avalanches. Natural avalanches are possible. Experience in the assessment of avalanche danger is important."
+            "fr": "En général des accumulations de neige soufflée étendues se forment avec la neige fraîche et le vent d'ouest fort à tempétueux. Des avalanches peuvent aussi par endroits être déclenchées aussi dans la neige ancienne. Des adeptes des sports de neige même seuls peuvent très facilement déclencher des avalanches. Des avalanches spontanées de moyenne et rarement grande taille sont à attendre. Une grande expérience dans l'évaluation du danger d'avalanche est nécessaire.",
+            "de": "Mit Neuschnee und starkem bis stürmischem Westwind entstehen verbreitet umfangreiche Triebschneeansammlungen. Zudem können stellenweise Lawinen auch im Altschnee ausgelöst werden. Schon einzelne Schneesportler können sehr leicht Lawinen auslösen. Mittlere und vereinzelt grosse spontane Lawinen sind zu erwarten. Viel Erfahrung in der Beurteilung der Lawinengefahr ist nötig.",
+            "en": "As a consequence of new snow and a strong to storm force westerly wind, extensive wind slabs will form over a wide area. Avalanches can additionally in some places be released in the old snowpack also. Even single snow sport participants can release avalanches very easily. Medium-sized and, in isolated cases, large natural avalanches are to be expected. Extensive experience in the assessment of avalanche danger is required."
           }
         }
       ],
-      "validFrom": "2027-01-01T08:00:00+01:00"
+      "validFrom": "2027-01-01T17:00:00+01:00"
     }
   ],
   "weather": [
     {
       "place": "Village",
       "alt": 1620,
-      "temp": -7,
+      "temp": -2,
       "code": "snow",
-      "windKmh": 10,
-      "windDir": "S",
+      "windKmh": 5,
+      "windDir": "SW",
       "fc": [
         {
-          "t": "2027-01-01T13:00:00+01:00",
-          "kmh": 10,
-          "dir": 176
-        },
-        {
-          "t": "2027-01-01T14:00:00+01:00",
-          "kmh": 11,
-          "dir": 174
-        },
-        {
-          "t": "2027-01-01T15:00:00+01:00",
-          "kmh": 10,
-          "dir": 171
-        },
-        {
-          "t": "2027-01-01T16:00:00+01:00",
-          "kmh": 11,
-          "dir": 172
-        },
-        {
-          "t": "2027-01-01T17:00:00+01:00",
-          "kmh": 10,
-          "dir": 180
-        },
-        {
-          "t": "2027-01-01T18:00:00+01:00",
-          "kmh": 7,
-          "dir": 184
-        },
-        {
-          "t": "2027-01-01T19:00:00+01:00",
-          "kmh": 5,
-          "dir": 203
-        },
-        {
-          "t": "2027-01-01T20:00:00+01:00",
-          "kmh": 5,
-          "dir": 221
-        },
-        {
           "t": "2027-01-01T21:00:00+01:00",
-          "kmh": 6,
-          "dir": 264
+          "kmh": 5,
+          "dir": 245
         },
         {
           "t": "2027-01-01T22:00:00+01:00",
-          "kmh": 13,
-          "dir": 284
+          "kmh": 10,
+          "dir": 280
         },
         {
           "t": "2027-01-01T23:00:00+01:00",
-          "kmh": 11,
+          "kmh": 10,
           "dir": 294
         },
         {
           "t": "2027-01-02T00:00:00+01:00",
-          "kmh": 10,
-          "dir": 294
+          "kmh": 9,
+          "dir": 298
+        },
+        {
+          "t": "2027-01-02T01:00:00+01:00",
+          "kmh": 9,
+          "dir": 300
+        },
+        {
+          "t": "2027-01-02T02:00:00+01:00",
+          "kmh": 9,
+          "dir": 302
+        },
+        {
+          "t": "2027-01-02T03:00:00+01:00",
+          "kmh": 6,
+          "dir": 300
+        },
+        {
+          "t": "2027-01-02T04:00:00+01:00",
+          "kmh": 5,
+          "dir": 300
+        },
+        {
+          "t": "2027-01-02T05:00:00+01:00",
+          "kmh": 5,
+          "dir": 297
+        },
+        {
+          "t": "2027-01-02T06:00:00+01:00",
+          "kmh": 5,
+          "dir": 281
+        },
+        {
+          "t": "2027-01-02T07:00:00+01:00",
+          "kmh": 4,
+          "dir": 258
+        },
+        {
+          "t": "2027-01-02T08:00:00+01:00",
+          "kmh": 4,
+          "dir": 265
         }
       ]
     },
     {
       "place": "Klein Matterhorn",
       "alt": 3883,
-      "temp": -18,
+      "temp": -16,
       "code": "snow",
-      "windKmh": 7,
-      "windDir": "S",
+      "windKmh": 5,
+      "windDir": "SW",
       "fc": [
         {
-          "t": "2027-01-01T13:00:00+01:00",
-          "kmh": 7,
-          "dir": 162
-        },
-        {
-          "t": "2027-01-01T14:00:00+01:00",
-          "kmh": 9,
-          "dir": 166
-        },
-        {
-          "t": "2027-01-01T15:00:00+01:00",
-          "kmh": 10,
-          "dir": 159
-        },
-        {
-          "t": "2027-01-01T16:00:00+01:00",
-          "kmh": 11,
-          "dir": 164
-        },
-        {
-          "t": "2027-01-01T17:00:00+01:00",
-          "kmh": 10,
-          "dir": 172
-        },
-        {
-          "t": "2027-01-01T18:00:00+01:00",
-          "kmh": 7,
-          "dir": 176
-        },
-        {
-          "t": "2027-01-01T19:00:00+01:00",
-          "kmh": 5,
-          "dir": 207
-        },
-        {
-          "t": "2027-01-01T20:00:00+01:00",
-          "kmh": 5,
-          "dir": 230
-        },
-        {
           "t": "2027-01-01T21:00:00+01:00",
-          "kmh": 6,
-          "dir": 230
+          "kmh": 5,
+          "dir": 226
         },
         {
           "t": "2027-01-01T22:00:00+01:00",
-          "kmh": 13,
-          "dir": 268
+          "kmh": 10,
+          "dir": 257
         },
         {
           "t": "2027-01-01T23:00:00+01:00",
-          "kmh": 11,
-          "dir": 267
+          "kmh": 10,
+          "dir": 259
         },
         {
           "t": "2027-01-02T00:00:00+01:00",
-          "kmh": 10,
-          "dir": 275
+          "kmh": 9,
+          "dir": 266
+        },
+        {
+          "t": "2027-01-02T01:00:00+01:00",
+          "kmh": 9,
+          "dir": 282
+        },
+        {
+          "t": "2027-01-02T02:00:00+01:00",
+          "kmh": 9,
+          "dir": 287
+        },
+        {
+          "t": "2027-01-02T03:00:00+01:00",
+          "kmh": 6,
+          "dir": 286
+        },
+        {
+          "t": "2027-01-02T04:00:00+01:00",
+          "kmh": 5,
+          "dir": 280
+        },
+        {
+          "t": "2027-01-02T05:00:00+01:00",
+          "kmh": 5,
+          "dir": 284
+        },
+        {
+          "t": "2027-01-02T06:00:00+01:00",
+          "kmh": 5,
+          "dir": 277
+        },
+        {
+          "t": "2027-01-02T07:00:00+01:00",
+          "kmh": 4,
+          "dir": 289
+        },
+        {
+          "t": "2027-01-02T08:00:00+01:00",
+          "kmh": 5,
+          "dir": 307
         }
       ]
     }
   ],
   "precip": {
-    "today": 16.9,
-    "tomorrow": 4.2
+    "today": 2.0,
+    "tomorrow": 7.1
   },
   "wind": {
     "source": "MeteoSwiss",
     "unit": "m/s",
-    "fetchedAt": "2027-01-01T13:32:03+01:00",
+    "fetchedAt": "2027-01-01T21:22:25+01:00",
     "stations": [
       {
         "abbr": "ZER",
         "name": "Zermatt",
         "series": [
           {
-            "t": "2027-01-01T09:30:00+01:00",
-            "kmh": 3,
-            "gust": 7,
+            "t": "2027-01-01T17:20:00+01:00",
+            "kmh": 8,
+            "gust": 12,
+            "dir": 149,
+            "temp": -5.0
+          },
+          {
+            "t": "2027-01-01T17:30:00+01:00",
+            "kmh": 7,
+            "gust": 12,
+            "dir": 46,
+            "temp": -5.5
+          },
+          {
+            "t": "2027-01-01T17:40:00+01:00",
+            "kmh": 7,
+            "gust": 10,
+            "dir": 43,
+            "temp": -5.4
+          },
+          {
+            "t": "2027-01-01T17:50:00+01:00",
+            "kmh": 8,
+            "gust": 14,
+            "dir": 29,
+            "temp": -5.3
+          },
+          {
+            "t": "2027-01-01T18:00:00+01:00",
+            "kmh": 9,
+            "gust": 14,
             "dir": 40,
             "temp": -5.5
           },
           {
-            "t": "2027-01-01T09:40:00+01:00",
-            "kmh": 5,
-            "gust": 7,
-            "dir": 203,
-            "temp": -5.2
+            "t": "2027-01-01T18:10:00+01:00",
+            "kmh": 9,
+            "gust": 13,
+            "dir": 35,
+            "temp": -5.5
           },
           {
-            "t": "2027-01-01T09:50:00+01:00",
-            "kmh": 4,
-            "gust": 6,
-            "dir": 208,
-            "temp": -5.0
+            "t": "2027-01-01T18:20:00+01:00",
+            "kmh": 9,
+            "gust": 15,
+            "dir": 35,
+            "temp": -5.4
           },
           {
-            "t": "2027-01-01T10:00:00+01:00",
+            "t": "2027-01-01T18:30:00+01:00",
+            "kmh": 10,
+            "gust": 18,
+            "dir": 35,
+            "temp": -5.3
+          },
+          {
+            "t": "2027-01-01T18:40:00+01:00",
+            "kmh": 11,
+            "gust": 17,
+            "dir": 35,
+            "temp": -5.3
+          },
+          {
+            "t": "2027-01-01T18:50:00+01:00",
+            "kmh": 12,
+            "gust": 18,
+            "dir": 36,
+            "temp": -5.3
+          },
+          {
+            "t": "2027-01-01T19:00:00+01:00",
+            "kmh": 10,
+            "gust": 20,
+            "dir": 38,
+            "temp": -5.4
+          },
+          {
+            "t": "2027-01-01T19:10:00+01:00",
+            "kmh": 11,
+            "gust": 19,
+            "dir": 39,
+            "temp": -5.3
+          },
+          {
+            "t": "2027-01-01T19:20:00+01:00",
+            "kmh": 14,
+            "gust": 24,
+            "dir": 39,
+            "temp": -5.3
+          },
+          {
+            "t": "2027-01-01T19:30:00+01:00",
+            "kmh": 18,
+            "gust": 28,
+            "dir": 39,
+            "temp": -5.3
+          },
+          {
+            "t": "2027-01-01T19:40:00+01:00",
+            "kmh": 16,
+            "gust": 25,
+            "dir": 41,
+            "temp": -5.4
+          },
+          {
+            "t": "2027-01-01T19:50:00+01:00",
+            "kmh": 13,
+            "gust": 24,
+            "dir": 42,
+            "temp": -5.5
+          },
+          {
+            "t": "2027-01-01T20:00:00+01:00",
+            "kmh": 12,
+            "gust": 26,
+            "dir": 40,
+            "temp": -5.4
+          },
+          {
+            "t": "2027-01-01T20:10:00+01:00",
             "kmh": 5,
-            "gust": 9,
-            "dir": 211,
+            "gust": 17,
+            "dir": 43,
+            "temp": -5.6
+          },
+          {
+            "t": "2027-01-01T20:20:00+01:00",
+            "kmh": 2,
+            "gust": 4,
+            "dir": 35,
             "temp": -5.1
           },
           {
-            "t": "2027-01-01T10:10:00+01:00",
-            "kmh": 6,
+            "t": "2027-01-01T20:30:00+01:00",
+            "kmh": 3,
+            "gust": 6,
+            "dir": 196,
+            "temp": -4.6
+          },
+          {
+            "t": "2027-01-01T20:40:00+01:00",
+            "kmh": 3,
+            "gust": 8,
+            "dir": 201,
+            "temp": -5.2
+          },
+          {
+            "t": "2027-01-01T20:50:00+01:00",
+            "kmh": 4,
             "gust": 10,
-            "dir": 208,
-            "temp": -4.9
+            "dir": 215,
+            "temp": -5.2
           },
           {
-            "t": "2027-01-01T10:20:00+01:00",
-            "kmh": 4,
-            "gust": 6,
-            "dir": 180,
-            "temp": -4.5
+            "t": "2027-01-01T21:00:00+01:00",
+            "kmh": 6,
+            "gust": 16,
+            "dir": 41,
+            "temp": -5.3
           },
           {
-            "t": "2027-01-01T10:30:00+01:00",
-            "kmh": 3,
-            "gust": 8,
-            "dir": 129,
-            "temp": -4.5
-          },
-          {
-            "t": "2027-01-01T10:40:00+01:00",
-            "kmh": 2,
-            "gust": 3,
-            "dir": 221,
-            "temp": -4.4
-          },
-          {
-            "t": "2027-01-01T10:50:00+01:00",
-            "kmh": 3,
-            "gust": 5,
-            "dir": 235,
-            "temp": -4.2
-          },
-          {
-            "t": "2027-01-01T11:00:00+01:00",
+            "t": "2027-01-01T21:10:00+01:00",
             "kmh": 5,
-            "gust": 6,
-            "dir": 226,
-            "temp": -4.0
-          },
-          {
-            "t": "2027-01-01T11:10:00+01:00",
-            "kmh": 6,
             "gust": 9,
-            "dir": 217,
-            "temp": -3.8
-          },
-          {
-            "t": "2027-01-01T11:20:00+01:00",
-            "kmh": 6,
-            "gust": 8,
-            "dir": 210,
-            "temp": -3.5
-          },
-          {
-            "t": "2027-01-01T11:30:00+01:00",
-            "kmh": 6,
-            "gust": 9,
-            "dir": 206,
-            "temp": -3.6
-          },
-          {
-            "t": "2027-01-01T11:40:00+01:00",
-            "kmh": 6,
-            "gust": 9,
-            "dir": 219,
-            "temp": -3.3
-          },
-          {
-            "t": "2027-01-01T11:50:00+01:00",
-            "kmh": 4,
-            "gust": 7,
-            "dir": 207,
-            "temp": -2.9
-          },
-          {
-            "t": "2027-01-01T12:00:00+01:00",
-            "kmh": 2,
-            "gust": 5,
-            "dir": 186,
-            "temp": -2.8
-          },
-          {
-            "t": "2027-01-01T12:10:00+01:00",
-            "kmh": 1,
-            "gust": 5,
-            "dir": 248,
-            "temp": -2.6
-          },
-          {
-            "t": "2027-01-01T12:20:00+01:00",
-            "kmh": 15,
-            "gust": 26,
-            "dir": 43,
-            "temp": -3.9
-          },
-          {
-            "t": "2027-01-01T12:30:00+01:00",
-            "kmh": 13,
-            "gust": 22,
-            "dir": 38,
-            "temp": -3.9
-          },
-          {
-            "t": "2027-01-01T12:40:00+01:00",
-            "kmh": 13,
-            "gust": 21,
-            "dir": 37,
-            "temp": -3.9
-          },
-          {
-            "t": "2027-01-01T12:50:00+01:00",
-            "kmh": 11,
-            "gust": 17,
-            "dir": 40,
-            "temp": -3.8
-          },
-          {
-            "t": "2027-01-01T13:00:00+01:00",
-            "kmh": 12,
-            "gust": 18,
-            "dir": 40,
-            "temp": -3.5
-          },
-          {
-            "t": "2027-01-01T13:10:00+01:00",
-            "kmh": 11,
-            "gust": 16,
-            "dir": 38,
-            "temp": -3.5
-          },
-          {
-            "t": "2027-01-01T13:20:00+01:00",
-            "kmh": 12,
-            "gust": 16,
-            "dir": 36,
-            "temp": -3.5
+            "dir": 225,
+            "temp": -4.7
           }
         ],
         "alt": 1638
@@ -381,172 +385,172 @@
         "name": "Gornergrat",
         "series": [
           {
-            "t": "2027-01-01T09:30:00+01:00",
-            "kmh": 20,
-            "gust": 42,
-            "dir": 180,
-            "temp": -12.3
-          },
-          {
-            "t": "2027-01-01T09:40:00+01:00",
-            "kmh": 16,
-            "gust": 28,
-            "dir": 170,
-            "temp": -12.3
-          },
-          {
-            "t": "2027-01-01T09:50:00+01:00",
-            "kmh": 12,
-            "gust": 31,
-            "dir": 192,
-            "temp": -12.0
-          },
-          {
-            "t": "2027-01-01T10:00:00+01:00",
-            "kmh": 12,
-            "gust": 31,
-            "dir": 242,
-            "temp": -12.1
-          },
-          {
-            "t": "2027-01-01T10:10:00+01:00",
-            "kmh": 9,
-            "gust": 19,
-            "dir": 215,
-            "temp": -12.2
-          },
-          {
-            "t": "2027-01-01T10:20:00+01:00",
-            "kmh": 5,
-            "gust": 14,
-            "dir": 214,
-            "temp": -11.7
-          },
-          {
-            "t": "2027-01-01T10:30:00+01:00",
-            "kmh": 12,
-            "gust": 26,
-            "dir": 224,
-            "temp": -11.3
-          },
-          {
-            "t": "2027-01-01T10:40:00+01:00",
-            "kmh": 9,
-            "gust": 29,
-            "dir": 197,
-            "temp": -11.4
-          },
-          {
-            "t": "2027-01-01T10:50:00+01:00",
-            "kmh": 11,
-            "gust": 27,
-            "dir": 222,
-            "temp": -11.8
-          },
-          {
-            "t": "2027-01-01T11:00:00+01:00",
-            "kmh": 16,
-            "gust": 41,
-            "dir": 279,
-            "temp": -12.0
-          },
-          {
-            "t": "2027-01-01T11:10:00+01:00",
-            "kmh": 17,
-            "gust": 42,
-            "dir": 271,
-            "temp": -11.9
-          },
-          {
-            "t": "2027-01-01T11:20:00+01:00",
-            "kmh": 18,
-            "gust": 48,
-            "dir": 200,
-            "temp": -11.9
-          },
-          {
-            "t": "2027-01-01T11:30:00+01:00",
-            "kmh": 20,
-            "gust": 53,
-            "dir": 196,
-            "temp": -11.8
-          },
-          {
-            "t": "2027-01-01T11:40:00+01:00",
-            "kmh": 19,
+            "t": "2027-01-01T17:20:00+01:00",
+            "kmh": 25,
             "gust": 54,
-            "dir": 200,
-            "temp": -12.1
+            "dir": 171,
+            "temp": -10.0
           },
           {
-            "t": "2027-01-01T11:50:00+01:00",
+            "t": "2027-01-01T17:30:00+01:00",
             "kmh": 26,
-            "gust": 54,
-            "dir": 190,
-            "temp": -11.4
+            "gust": 45,
+            "dir": 165,
+            "temp": -9.7
           },
           {
-            "t": "2027-01-01T12:00:00+01:00",
-            "kmh": 25,
-            "gust": 64,
-            "dir": 188,
-            "temp": -11.6
+            "t": "2027-01-01T17:40:00+01:00",
+            "kmh": 26,
+            "gust": 50,
+            "dir": 169,
+            "temp": -10.0
           },
           {
-            "t": "2027-01-01T12:10:00+01:00",
-            "kmh": 25,
-            "gust": 56,
-            "dir": 190,
-            "temp": -11.1
+            "t": "2027-01-01T17:50:00+01:00",
+            "kmh": 26,
+            "gust": 42,
+            "dir": 155,
+            "temp": -10.5
           },
           {
-            "t": "2027-01-01T12:20:00+01:00",
-            "kmh": 23,
-            "gust": 57,
-            "dir": 170,
-            "temp": -11.2
-          },
-          {
-            "t": "2027-01-01T12:30:00+01:00",
-            "kmh": 23,
-            "gust": 47,
-            "dir": 174,
-            "temp": -11.3
-          },
-          {
-            "t": "2027-01-01T12:40:00+01:00",
+            "t": "2027-01-01T18:00:00+01:00",
             "kmh": 23,
             "gust": 49,
-            "dir": 180,
-            "temp": -11.3
+            "dir": 170,
+            "temp": -10.4
           },
           {
-            "t": "2027-01-01T12:50:00+01:00",
+            "t": "2027-01-01T18:10:00+01:00",
             "kmh": 24,
-            "gust": 51,
-            "dir": 182,
-            "temp": -11.1
+            "gust": 50,
+            "dir": 163,
+            "temp": -10.2
           },
           {
-            "t": "2027-01-01T13:00:00+01:00",
+            "t": "2027-01-01T18:20:00+01:00",
+            "kmh": 29,
+            "gust": 55,
+            "dir": 183,
+            "temp": -10.4
+          },
+          {
+            "t": "2027-01-01T18:30:00+01:00",
+            "kmh": 30,
+            "gust": 58,
+            "dir": 183,
+            "temp": -9.9
+          },
+          {
+            "t": "2027-01-01T18:40:00+01:00",
             "kmh": 24,
-            "gust": 59,
-            "dir": 180,
-            "temp": -11.3
+            "gust": 45,
+            "dir": 169,
+            "temp": -9.8
           },
           {
-            "t": "2027-01-01T13:10:00+01:00",
-            "kmh": 28,
-            "gust": 60,
-            "dir": 175,
-            "temp": -11.0
+            "t": "2027-01-01T18:50:00+01:00",
+            "kmh": 21,
+            "gust": 39,
+            "dir": 178,
+            "temp": -9.4
           },
           {
-            "t": "2027-01-01T13:20:00+01:00",
-            "kmh": 26,
-            "gust": 56,
+            "t": "2027-01-01T19:00:00+01:00",
+            "kmh": 21,
+            "gust": 41,
             "dir": 176,
-            "temp": -10.8
+            "temp": -10.0
+          },
+          {
+            "t": "2027-01-01T19:10:00+01:00",
+            "kmh": 27,
+            "gust": 50,
+            "dir": 190,
+            "temp": -9.3
+          },
+          {
+            "t": "2027-01-01T19:20:00+01:00",
+            "kmh": 19,
+            "gust": 42,
+            "dir": 187,
+            "temp": -10.4
+          },
+          {
+            "t": "2027-01-01T19:30:00+01:00",
+            "kmh": 16,
+            "gust": 42,
+            "dir": 195,
+            "temp": -9.7
+          },
+          {
+            "t": "2027-01-01T19:40:00+01:00",
+            "kmh": 16,
+            "gust": 34,
+            "dir": 193,
+            "temp": -10.1
+          },
+          {
+            "t": "2027-01-01T19:50:00+01:00",
+            "kmh": 12,
+            "gust": 27,
+            "dir": 205,
+            "temp": -9.9
+          },
+          {
+            "t": "2027-01-01T20:00:00+01:00",
+            "kmh": 17,
+            "gust": 46,
+            "dir": 208,
+            "temp": -10.0
+          },
+          {
+            "t": "2027-01-01T20:10:00+01:00",
+            "kmh": 26,
+            "gust": 54,
+            "dir": 255,
+            "temp": -9.1
+          },
+          {
+            "t": "2027-01-01T20:20:00+01:00",
+            "kmh": 25,
+            "gust": 54,
+            "dir": 262,
+            "temp": -9.8
+          },
+          {
+            "t": "2027-01-01T20:30:00+01:00",
+            "kmh": 33,
+            "gust": 66,
+            "dir": 273,
+            "temp": -9.6
+          },
+          {
+            "t": "2027-01-01T20:40:00+01:00",
+            "kmh": 38,
+            "gust": 66,
+            "dir": 278,
+            "temp": -9.3
+          },
+          {
+            "t": "2027-01-01T20:50:00+01:00",
+            "kmh": 30,
+            "gust": 61,
+            "dir": 283,
+            "temp": -9.5
+          },
+          {
+            "t": "2027-01-01T21:00:00+01:00",
+            "kmh": 22,
+            "gust": 36,
+            "dir": 273,
+            "temp": -9.5
+          },
+          {
+            "t": "2027-01-01T21:10:00+01:00",
+            "kmh": 26,
+            "gust": 39,
+            "dir": 280,
+            "temp": -9.7
           }
         ],
         "alt": 3129
@@ -561,6 +565,13 @@
             "gust": 70,
             "dir": 209,
             "temp": -11.2
+          },
+          {
+            "t": "2027-01-01T21:15:00+01:00",
+            "kmh": 17,
+            "gust": 53,
+            "dir": 317,
+            "temp": -9.4
           }
         ],
         "alt": 3040
@@ -575,6 +586,13 @@
             "gust": 81,
             "dir": 182,
             "temp": -16.7
+          },
+          {
+            "t": "2027-01-01T21:15:00+01:00",
+            "kmh": 26,
+            "gust": 53,
+            "dir": 291,
+            "temp": -15.1
           }
         ],
         "alt": 3800
